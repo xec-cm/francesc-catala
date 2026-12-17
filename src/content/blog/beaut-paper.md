@@ -1,6 +1,7 @@
 ---
 title: "BEAUT: Using AI to Reveal Hidden Bile Acid Enzymes in the Gut Microbiome"
 date: "2025-01-20"
+updated: "2026-12-17"
 excerpt: "A Cell paper introduces BEAUT, an AI pipeline that predicts over 600,000 bile-acid–modifying enzymes in the gut microbiome and uncovers a new bile acid that reshapes microbe–microbe interactions."
 image: "/images/blog/beaut-paper.jpg"
 tags: ["microbiome", "bile-acids", "AI", "BEAUT", "paper-notes"]
@@ -66,12 +67,12 @@ For microbiome people, BEAUT is both a dataset to mine and a template for how we
 
 ## References
 
-1. Ding, Y., Luo, X., Guo, J., Xing, B., Lin, H., Ma, H., et al. (2025). Identification of gut microbial bile acid metabolic enzymes via an AI-assisted pipeline. *Cell*, 188(21), 6012–6027.e20. https://doi.org/10.1016/j.cell.2025.07.017
+1. Ding, Y., Luo, X., Guo, J., Xing, B., Lin, H., Ma, H., et al. (2025). Identification of gut microbial bile acid metabolic enzymes via an AI-assisted pipeline. *Cell*, 188(21), 6012–6027.e20. [10.1016/j.cell.2025.07.017](https://doi.org/10.1016/j.cell.2025.07.017)
 
 2. Bile acid Enzyme Announcer Unit Tool (BEAUT) & HGBME database. (2025). Peking University. Available at: https://beaut.bjmu.edu.cn
 
-3. Ding, Y., Luo, X., Guo, J., Xing, B., Lin, H., Ma, H., et al. (2025). Identification of gut microbial bile acid metabolic enzymes via an AI-assisted pipeline [Data set]. *Zenodo*. https://doi.org/10.5281/zenodo.15388149
+3. Guo, J. (2025). Identification of gut microbial bile acid metabolic enzymes via an AI-assisted pipeline [Data set]. *Zenodo*. [10.5281/zenodo.15388149](https://doi.org/10.5281/zenodo.15388149)
 
-4. Winston, J. A., & Theriot, C. M. (2020). Diversification of host bile acids by members of the gut microbiota. *Gut Microbes*, 11(2), 158–171. https://doi.org/10.1080/19490976.2019.1674124
+4. Winston, J. A., & Theriot, C. M. (2020). Diversification of host bile acids by members of the gut microbiota. *Gut Microbes*, 11(2), 158–171. [10.1080/19490976.2019.1674124](https://doi.org/10.1080/19490976.2019.1674124)
 
-5. Guzior, D. V., & Quinn, R. A. (2021). Review: microbial transformations of human bile acids. *Microbiome*, 9, 140. https://doi.org/10.1186/s40168-021-01101-1
+5. Guzior, D. V., & Quinn, R. A. (2021). Review: microbial transformations of human bile acids. *Microbiome*, 9, 140. [10.1186/s40168-021-01101-1](https://doi.org/10.1186/s40168-021-01101-1)

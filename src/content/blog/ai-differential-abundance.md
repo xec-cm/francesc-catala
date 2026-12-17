@@ -1,6 +1,7 @@
 ---
 title: "Letting AI pick the right differential abundance method, taxon by taxon"
 date: "2025-06-19"
+updated: "2026-12-17"
 excerpt: "Microbiome data are messy, and no single differential abundance method wins everywhere. Here I explore how AI could learn, taxon by taxon, which method is most reliable using modern benchmarks and simulated/semi-simulated datasets."
 image: "/images/blog/ai-differential-abundance.png"
 tags: ["microbiome", "bioinformatics", "differential-abundance", "machine-learning", "simulation"]
@@ -19,9 +20,11 @@ To make that more than a thought experiment, we have to take seriously the curre
 
 ## What current benchmarks are really telling us
 
-The last few years have seen an explosion of benchmarks for microbiome DA methods. Large comparative studies apply many methods to dozens of datasets—both real and synthetic—and then examine agreement, false discovery behaviour, sensitivity and robustness. Nearing et al. compared fourteen DA methods across thirty-eight 16S rRNA gene datasets and found dramatically different results across methods, even when applied to exactly the same data (Nearing et al., 2022). More recent benchmarks extend this idea to correlated or longitudinal designs, where repeated measures and structured variability make the problem even harder (e.g. Cappellato et al., 2022; Kohnert et al., 2025).
+The last few years have seen an explosion of benchmarks for microbiome DA methods. Large comparative studies apply many methods to dozens of datasets—both real and synthetic—and then examine agreement, false discovery behaviour, sensitivity and robustness. Nearing et al. compared fourteen DA methods across thirty-eight 16S rRNA gene datasets and found dramatically different results across methods, even when applied to exactly the same data (Nearing et al., 2022). Cappellato et al. (2022) and Kohnert & Kreutz (2025) used simulations to test how often methods recover known differences. Yang & Chen (2023) tested how the methods perform when repeated measurements from the same participant are correlated.
 
-If there is one recurring message, it is that there is no universal winner. Some methods control the false discovery rate reasonably well but lose power in sparse settings; others are sensitive but optimistic, especially when compositional effects or zero inflation are not handled well. Reviews such as those by Swift et al. (2023) and Lin & Peddada (2020) summarize this landscape and emphasize that choosing a DA strategy is very context-dependent: normalization, modelling framework and even p-value aggregation all interact with data characteristics.
+If there is one recurring message, it is that there is no universal winner. Some methods control the false discovery rate reasonably well but lose power in sparse settings; others are sensitive but optimistic, especially when compositional effects or zero inflation are not handled well. Reviews such as those by Swift et al. (2023) and Lin & Peddada (2020b) summarize this landscape and emphasize that choosing a DA strategy is very context-dependent: normalization, modelling framework and even p-value aggregation all interact with data characteristics.
+
+One example is ANCOM-BC, which estimates and corrects for differences in sampling fractions between samples (Lin & Peddada, 2020a).
 
 This is exactly the kind of problem where machine learning tends to shine: a large, messy space of configurations with no simple analytic rule that says which method will be best under which combination of sparsity, effect size, sample size and design. But before we can train a model to make such decisions, we need reliable labels. We need to know, for many different simulated and semi-simulated scenarios, which method actually performs best for each taxon and why.
 
@@ -31,7 +34,7 @@ Early benchmarks often relied on relatively simple simulation schemes: counts ge
 
 More recent work has produced simulation frameworks specifically designed to mimic microbiome data. SparseDOSSA2 is a good example: it models latent absolute abundances, sequencing depth, compositional effects, zero inflation and both feature–feature and feature–environment interactions in a hierarchical way (Ma et al., 2021). By fitting this model to real datasets and then simulating from the fitted model, researchers can generate synthetic communities that preserve the marginal distributions, sparsity and correlation structure of real microbiomes much more faithfully than simple negative binomial tricks.
 
-Another widely used simulator is metaSPARSim, an R tool designed for 16S rRNA count data that explicitly aims to recreate compositionality and sparsity using a multivariate hypergeometric sampling step to mimic the sequencing process itself (Patuzzi et al., 2019). It has been adopted in several recent benchmarks comparing DA methods on synthetic data with controlled ground truth, often in combination with other simulators (Kohnert et al., 2025).
+Another widely used simulator is metaSPARSim, an R tool designed for 16S rRNA count data that explicitly aims to recreate compositionality and sparsity using a multivariate hypergeometric sampling step to mimic the sequencing process itself (Patuzzi et al., 2019). Kohnert & Kreutz (2025) used simulated data based on experimental templates to compare the performance of DA tests.
 
 These tools represent a significant step forward: they allow us to systematically vary sample size, effect sizes, prevalence, correlation structure and confounders while staying reasonably close to the empirical distribution of real studies. But they still generate fully simulated worlds. The more assumptions we bake into the simulation model, the more we risk benchmarking methods on how well they match our simulator, rather than on how well they work on genuinely messy real-world data.
 
@@ -41,7 +44,7 @@ To address that gap, there is a growing interest in **semi-synthetic** or semi-s
 
 Wirbel and colleagues recently proposed a realistic benchmark for DA and confounder adjustment in human microbiome studies, in which signals are implanted into real taxonomic profiles, including signals explicitly mimicking confounders (Wirbel et al., 2024). Their simulations aim to preserve the complex structure of genuine disease association datasets while still providing a known ground truth about which taxa truly differ between groups and which are only correlated via confounders. This is particularly important when evaluating methods that claim to handle confounding or compositional effects more gracefully: you want to see how they behave under scenarios that actually look like case–control or cohort studies.
 
-Beyond individual studies, there is now an emerging literature explicitly focused on frameworks for semisynthetic simulation in microbiome analysis. Sankaran & Kodikara (2025), for instance, review how semi-simulated data can act as a “sandbox” for power analysis, method benchmarking and reliability assessment, emphasizing scenarios that look like real data while still providing ground truth. In parallel, packages such as **benchdamic** provide infrastructure to plug many DA methods, simulation engines and evaluation metrics into a single benchmarking pipeline, making it easier to explore a wide space of scenarios in a reproducible way (Calgaro et al., 2023).
+Beyond individual studies, there is now an emerging literature explicitly focused on frameworks for semisynthetic simulation in microbiome analysis. Sankaran et al. (2025), for instance, review how semi-simulated data can act as a “sandbox” for power analysis, method benchmarking and reliability assessment, emphasizing scenarios that look like real data while still providing ground truth. In parallel, packages such as **benchdamic** provide infrastructure to plug many DA methods, simulation engines and evaluation metrics into a single benchmarking pipeline, making it easier to explore a wide space of scenarios in a reproducible way (Calgaro et al., 2023).
 
 Taken together, these developments mean that we now have reasonably mature tools to generate both simulated and semi-simulated microbiome data, across many different regimes, with labelled ground truth about which taxa are truly differential, which are null and which are affected by confounding.
 
@@ -79,25 +82,28 @@ It will not replace statistical thinking or careful study design—nothing does�
 
 ## References
 
-1. Nearing, J. T., Douglas, G. M., Hayes, M. G., *et al.* (2022). Microbiome differential abundance methods produce different results across 38 datasets. *Nature Communications*, 13, 342. https://doi.org/10.1038/s41467-022-28034-z  
+1. Nearing, J. T., Douglas, G. M., Hayes, M. G., *et al.* (2022). Microbiome differential abundance methods produce different results across 38 datasets. *Nature Communications*, 13, 342. [10.1038/s41467-022-28034-z](https://doi.org/10.1038/s41467-022-28034-z)
 
-2. Weiss, S., Xu, Z. Z., Peddada, S., *et al.* (2017). Normalization and microbial differential abundance strategies depend upon data characteristics. *Microbiome*, 5, 27. https://doi.org/10.1186/s40168-017-0237-y  
+2. Weiss, S., Xu, Z. Z., Peddada, S., *et al.* (2017). Normalization and microbial differential abundance strategies depend upon data characteristics. *Microbiome*, 5, 27. [10.1186/s40168-017-0237-y](https://doi.org/10.1186/s40168-017-0237-y)
 
-3. Swift, D., Cresswell, K., Johnson, R., *et al.* (2023). A review of normalization and differential abundance methods for microbiome counts data. *WIREs Computational Statistics*, 15(4), e1586. https://doi.org/10.1002/wics.1586  
+3. Swift, D., Cresswell, K., Johnson, R., *et al.* (2023). A review of normalization and differential abundance methods for microbiome counts data. *WIREs Computational Statistics*, 15(1), e1586. [10.1002/wics.1586](https://doi.org/10.1002/wics.1586)
 
-4. Lin, H., & Peddada, S. D. (2020). Analysis of compositions of microbiomes with bias correction. *npj Biofilms and Microbiomes*, 6, 60. (And related review: “A review of normalization and differential abundance analysis in microbiome data”, *npj Systems Biology and Applications*, 6, 36.)  
+4. Lin, H., & Peddada, S. D. (2020a). Analysis of compositions of microbiomes with bias correction. *Nature Communications*, 11, 3514. [10.1038/s41467-020-17041-7](https://doi.org/10.1038/s41467-020-17041-7)
 
-5. Ma, S., Shungin, D., Arzika, A. M., *et al.* (2021). A statistical model for describing and simulating microbial community profiles. *PLOS Computational Biology*, 17(3), e1008913. (SparseDOSSA2.) https://doi.org/10.1371/journal.pcbi.1008913  
+5. Ma, S., Ren, B., Mallick, H., *et al.* (2021). A statistical model for describing and simulating microbial community profiles. *PLOS Computational Biology*, 17(9), e1008913. [10.1371/journal.pcbi.1008913](https://doi.org/10.1371/journal.pcbi.1008913)
 
-6. Patuzzi, I., Baruzzo, G., Losasso, C., Ricci, A., & Di Camillo, B. (2019). metaSPARSim: A 16S rRNA gene sequencing count data simulator. *BMC Bioinformatics*, 20, 416. https://doi.org/10.1186/s12859-019-2882-6  
+6. Patuzzi, I., Baruzzo, G., Losasso, C., Ricci, A., & Di Camillo, B. (2019). metaSPARSim: a 16S rRNA gene sequencing count data simulator. *BMC Bioinformatics*, 20(Suppl 9), 416. [10.1186/s12859-019-2882-6](https://doi.org/10.1186/s12859-019-2882-6)
 
-7. Wirbel, J., Essex, M., Forslund, S. K., & Zeller, G. (2024). A realistic benchmark for differential abundance testing and confounder adjustment in human microbiome studies. *Genome Biology*, 25, 247. https://doi.org/10.1186/s13059-024-03390-9  
+7. Wirbel, J., Essex, M., Forslund, S. K., & Zeller, G. (2024). A realistic benchmark for differential abundance testing and confounder adjustment in human microbiome studies. *Genome Biology*, 25, 247. [10.1186/s13059-024-03390-9](https://doi.org/10.1186/s13059-024-03390-9)
 
-8. Sankaran, K., & Kodikara, S. (2025). Semisynthetic simulation for microbiome data analysis. *Briefings in Bioinformatics*, 26(1), bbaf051. https://doi.org/10.1093/bib/bbaf051  
+8. Sankaran, K., Kodikara, S., Li, J. J., & Lê Cao, K.-A. (2025). Semisynthetic simulation for microbiome data analysis. *Briefings in Bioinformatics*, 26(1), bbaf051. [10.1093/bib/bbaf051](https://doi.org/10.1093/bib/bbaf051)
 
-9. Calgaro, M., Romualdi, C., Waldron, L., Risso, D., & Vitulo, N. (2023). benchdamic: Benchmarking of differential abundance methods for microbiome data. *Bioinformatics*, 39(1), btac778. https://doi.org/10.1093/bioinformatics/btac778  
+9. Calgaro, M., Romualdi, C., Risso, D., & Vitulo, N. (2023). benchdamic: benchmarking of differential abundance methods for microbiome data. *Bioinformatics*, 39(1), btac778. [10.1093/bioinformatics/btac778](https://doi.org/10.1093/bioinformatics/btac778)
 
-10. Cappellato, M., De Rubeis, V., Calgaro, M., *et al.* (2022). Investigating differential abundance methods in cross-sectional and longitudinal microbiome study designs. *Briefings in Bioinformatics*, 23(4), bbac243. https://doi.org/10.1093/bib/bbac243  
+10. Cappellato, M., Baruzzo, G., & Di Camillo, B. (2022). Investigating differential abundance methods in microbiome data: A benchmark study. *PLOS Computational Biology*, 18(9), e1010467. [10.1371/journal.pcbi.1010467](https://doi.org/10.1371/journal.pcbi.1010467)
 
-11. Kohnert, E., Patuzzi, I., Baruzzo, G., & Di Camillo, B. (2025). Benchmarking differential abundance tests for 16S rRNA microbiome data using metaSPARSim. *PLOS ONE*, 20(1), e0321452. https://doi.org/10.1371/journal.pone.0321452  
-tance summaries that explain why the system tends to recommend a given method under certain conditions, echoing the “data characteristics” message from Weiss et al. (2017) and related work, but making it explicit and learnable rather than heuristic.
+11. Kohnert, E., & Kreutz, C. (2025). Benchmarking Differential Abundance Tests for 16S microbiome sequencing data using simulated data based on experimental templates. *PLOS ONE*, 20(5), e0321452. [10.1371/journal.pone.0321452](https://doi.org/10.1371/journal.pone.0321452)
+
+12. Lin, H., & Peddada, S. D. (2020b). Analysis of microbial compositions: a review of normalization and differential abundance analysis. *npj Biofilms and Microbiomes*, 6, 60. [10.1038/s41522-020-00160-w](https://doi.org/10.1038/s41522-020-00160-w)
+
+13. Yang, L., & Chen, J. (2023). Benchmarking differential abundance analysis methods for correlated microbiome sequencing data. *Briefings in Bioinformatics*, 24(1), bbac607. [10.1093/bib/bbac607](https://doi.org/10.1093/bib/bbac607)

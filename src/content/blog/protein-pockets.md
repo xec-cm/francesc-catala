@@ -1,13 +1,12 @@
 ---
 title: "Protein Binding Pockets: Structure, Dynamics and AI-Based Prediction"
 date: "2025-02-10"
+updated: "2026-12-17"
 excerpt: "A deep dive into what binding pockets are, how they shape enzyme function, and how modern AI and structure prediction tools let us map them at scale."
 image: "/images/blog/protein-pockets.png"
 tags: ["protein-structure", "binding-pockets", "AI", "enzymes", "structural-biology", "microbiome"]
 draft: false
 ---
-
-# Protein Binding Pockets: Structure, Dynamics and AI-Based Prediction
 
 When we talk about enzymes or receptors, we often reduce them to a sequence of amino acids or to a single label like “kinase” or “hydrolase”. But most of the chemistry and recognition that matters for biology is local. It happens in small, three-dimensional regions of the protein surface where ligands actually bind. These regions are **binding pockets**.
 
@@ -132,22 +131,22 @@ The recent explosion of accurate structure prediction and the rise of ML/DL meth
 
 ## References
 
-1. Coleman, R. G., & Sharp, K. A. (2010). Protein pockets: inventory, shape, and comparison. *Journal of Chemical Information and Modeling*, 50(4), 589–603. https://doi.org/10.1021/ci900397t   
+1. Coleman, R. G., & Sharp, K. A. (2010). Protein pockets: inventory, shape, and comparison. *Journal of Chemical Information and Modeling*, 50(4), 589–603. [10.1021/ci900397t](https://doi.org/10.1021/ci900397t)
 
-2. Gao, M., & Skolnick, J. (2013). A comprehensive survey of small-molecule binding pockets in proteins. *PLoS Computational Biology*, 9(10), e1003302. https://doi.org/10.1371/journal.pcbi.1003302   
+2. Gao, M., & Skolnick, J. (2013). A comprehensive survey of small-molecule binding pockets in proteins. *PLoS Computational Biology*, 9(10), e1003302. [10.1371/journal.pcbi.1003302](https://doi.org/10.1371/journal.pcbi.1003302)
 
-3. Stank, A., Kokh, D. B., Fuller, J. C., & Wade, R. C. (2016). Protein binding pocket dynamics. *Accounts of Chemical Research*, 49(5), 809–815. https://doi.org/10.1021/acs.accounts.5b00516   
+3. Stank, A., Kokh, D. B., Fuller, J. C., & Wade, R. C. (2016). Protein binding pocket dynamics. *Accounts of Chemical Research*, 49(5), 809–815. [10.1021/acs.accounts.5b00516](https://doi.org/10.1021/acs.accounts.5b00516)
 
-4. Le Guilloux, V., Schmidtke, P., & Tufféry, P. (2009). Fpocket: an open source platform for ligand pocket detection. *BMC Bioinformatics*, 10, 168. https://doi.org/10.1186/1471-2105-10-168   
+4. Le Guilloux, V., Schmidtke, P., & Tufféry, P. (2009). Fpocket: an open source platform for ligand pocket detection. *BMC Bioinformatics*, 10, 168. [10.1186/1471-2105-10-168](https://doi.org/10.1186/1471-2105-10-168)
 
-5. Bianchi, V., & Tiwari, S. (2012). Identification of binding pockets in protein structures using a knowledge-based method. *BMC Bioinformatics*, 13(Suppl 4), S17. https://doi.org/10.1186/1471-2105-13-S4-S17   
+5. Bianchi, V., Gherardini, P. F., Helmer-Citterich, M., & Ausiello, G. (2012). Identification of binding pockets in protein structures using a knowledge-based potential derived from local structural similarities. *BMC Bioinformatics*, 13(Suppl 4), S17. [10.1186/1471-2105-13-S4-S17](https://doi.org/10.1186/1471-2105-13-S4-S17)
 
-6. Jumper, J., Evans, R., Pritzel, A., et al. (2021). Highly accurate protein structure prediction with AlphaFold. *Nature*, 596(7873), 583–589. https://doi.org/10.1038/s41586-021-03819-2   
+6. Jumper, J., Evans, R., Pritzel, A., et al. (2021). Highly accurate protein structure prediction with AlphaFold. *Nature*, 596(7873), 583–589. [10.1038/s41586-021-03819-2](https://doi.org/10.1038/s41586-021-03819-2)
 
-7. Varadi, M., Anyango, S., Deshpande, M., et al. (2022). AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models. *Nucleic Acids Research*, 50(D1), D439–D444. https://doi.org/10.1093/nar/gkab1061   
+7. Varadi, M., Anyango, S., Deshpande, M., et al. (2022). AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models. *Nucleic Acids Research*, 50(D1), D439–D444. [10.1093/nar/gkab1061](https://doi.org/10.1093/nar/gkab1061)
 
-8. Utgés, J. S., Beltrán, J. M., & De Fabritiis, G. (2024). Comparative evaluation of methods for the prediction of protein–ligand binding sites. *Journal of Cheminformatics*, 16, 23. https://doi.org/10.1186/s13321-024-00923-z   
+8. Utgés, J. S., & Barton, G. J. (2024). Comparative evaluation of methods for the prediction of protein–ligand binding sites. *Journal of Cheminformatics*, 16, 126. [10.1186/s13321-024-00923-z](https://doi.org/10.1186/s13321-024-00923-z)
 
-9. Vural, O., Cicek, A. E., & Sevim, V. (2025). Machine learning approaches for predicting protein–ligand binding sites from sequence data. *Frontiers in Bioinformatics*, 5, 1520382. https://doi.org/10.3389/fbinf.2025.1520382   
+9. Vural, O., & Jololian, L. (2025). Machine learning approaches for predicting protein-ligand binding sites from sequence data. *Frontiers in Bioinformatics*, 5, 1520382. [10.3389/fbinf.2025.1520382](https://doi.org/10.3389/fbinf.2025.1520382)
 
-10. Mou, M., Zhou, X., & Liu, R. (2025). Deep learning for predicting biomolecular binding sites of proteins, nucleic acids, and small molecules. *Research*, 2025, 0615. https://doi.org/10.34133/research.0615   
+10. Mou, M., Zhang, Z., Pan, Z., & Zhu, F. (2025). Deep Learning for Predicting Biomolecular Binding Sites of Proteins. *Research*, 8, 0615. [10.34133/research.0615](https://doi.org/10.34133/research.0615)
