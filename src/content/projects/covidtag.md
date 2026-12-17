@@ -13,7 +13,7 @@ technologies:
   - "GitHub Actions"
 github: "https://github.com/MicrobialGenomics/covidapp"
 demo: "http://covidtag.paseq.org/"
-order: 2
+order: 4
 size: "wide"
 ---
 

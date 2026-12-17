@@ -41,6 +41,10 @@ const projects = defineCollection({
     short_description: z.string(),
     image: z.string(),
     technologies: z.array(z.string()),
+    status: z.object({
+      label: z.string(),
+      url: z.string().url(),
+    }).optional(),
     github: z.string().optional(),
     demo: z.string().optional(),
     order: z.number(),
