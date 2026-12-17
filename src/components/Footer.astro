@@ -35,13 +35,6 @@ const socialLinks = [
     icon: "M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z",
     external: true,
   },
-  {
-    href: heroData.social.cv,
-    label: "Download CV",
-    icon: "M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm80 256h64c44.2 0 80 35.8 80 80c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16c0-44.2 35.8-80 80-80zm-32-96a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zm256-32H496c8.8 0 16 7.2 16 16s-7.2 16-16 16H368c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H496c8.8 0 16 7.2 16 16s-7.2 16-16 16H368c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H496c8.8 0 16 7.2 16 16s-7.2 16-16 16H368c-8.8 0-16-7.2-16-16s7.2-16 16-16z",
-    viewBox: "0 0 576 512",
-    download: true,
-  },
 ];
 
 const navLinks = [
@@ -118,12 +111,11 @@ const navLinks = [
                 class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary hover:shadow-md"
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noopener noreferrer" : undefined}
-                download={link.download ? true : undefined}
               >
                 <svg
                   class="w-5 h-5"
                   fill="currentColor"
-                  viewBox={link.viewBox || "0 0 24 24"}
+                  viewBox="0 0 24 24"
                 >
                   <path d={link.icon} />
                 </svg>
@@ -131,13 +123,6 @@ const navLinks = [
             ))
           }
         </div>
-        <a
-          href={heroData.social.cv}
-          download
-          class="inline-flex items-center text-sm font-medium text-primary hover:text-primary-dark transition-colors duration-200"
-        >
-          Download CV
-        </a>
       </div>
     </div>
 

@@ -1,5 +1,7 @@
 # build output
 dist/
+# Retired directory for the original administrative CV
+public/cv/
 # generated types
 .astro/
 
