@@ -1,20 +1,23 @@
 ---
-import publicationsData from '../data/publications.json';
+import { publications as publicationsData } from '../data/publicationList';
 
-// Sort by year, most recent first
 const selectedPublicationIds = [
   "Catala_Moll_2026",
+  "Catala_Moll_2026_NI",
+  "Hejndorf_2026",
   "Tarres_Freixas_2026",
   "Farre_Badia_2025",
-  "Mu_oz_L_pez_2025",
-  "Catal_Moll_2024",
-  "Borgognone2022",
+  "Munoz_Lopez_2025",
+  "Catala_Moll_2025",
+  "Borgognone_2022_NPJ",
 ];
 
 const publicationMap = new Map(publicationsData.map((pub) => [pub.id, pub]));
-const publications = selectedPublicationIds
-  .map((id) => publicationMap.get(id))
-  .filter((pub): pub is (typeof publicationsData)[number] => Boolean(pub));
+const publications = selectedPublicationIds.map((id) => {
+  const pub = publicationMap.get(id);
+  if (!pub) throw new Error(`Unknown selected publication: ${id}`);
+  return pub;
+});
 
 // Helper function to format authors list
 function formatAuthors(authors: string[]): string {
@@ -23,17 +26,12 @@ function formatAuthors(authors: string[]): string {
   if (authors.length === 2) return `${authors[0]} and ${authors[1]}`;
 
   // Find if Català-Moll is in the authors
-  const catalaMollIndex = authors.findIndex(author =>
-    author.includes('Català-Moll') || author.includes('Catala-Moll') || author.includes('F. Català-Moll')
-  );
+  const catalaMollIndex = authors.findIndex(author => author.includes('Català-Moll'));
 
-  if (catalaMollIndex === 0) {
-    return `${authors[0]} et al.`;
-  } else if (catalaMollIndex > 0) {
-    return `${authors[0]}, ..., ${authors[catalaMollIndex]}, et al.`;
-  }
-
-  return `${authors[0]} et al.`;
+  if (catalaMollIndex < 1) return `${authors[0]} et al.`;
+  const between = catalaMollIndex > 1 ? ', …, ' : ', ';
+  const suffix = catalaMollIndex < authors.length - 1 ? ', et al.' : '';
+  return `${authors[0]}${between}${authors[catalaMollIndex]}${suffix}`;
 }
 ---
 
@@ -57,12 +55,12 @@ function formatAuthors(authors: string[]): string {
     </div>
 
     <!-- Carousel Container -->
-    <div class="relative">
+    <div class="relative md:px-10">
       <!-- Navigation Buttons -->
       <button
         id="pub-scroll-left"
-        class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 bg-white hover:bg-slate-50 text-slate-700 rounded-full p-3 shadow-lg transition-all duration-200 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed"
-        aria-label="Scroll left"
+        class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 z-10 bg-white hover:bg-slate-50 text-slate-700 rounded-full p-3 shadow-lg transition-all duration-200 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed"
+        aria-label="Previous publication" disabled
       >
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
@@ -71,8 +69,8 @@ function formatAuthors(authors: string[]): string {
 
       <button
         id="pub-scroll-right"
-        class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 bg-white hover:bg-slate-50 text-slate-700 rounded-full p-3 shadow-lg transition-all duration-200 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed"
-        aria-label="Scroll right"
+        class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 z-10 bg-white hover:bg-slate-50 text-slate-700 rounded-full p-3 shadow-lg transition-all duration-200 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed"
+        aria-label="Next publication"
       >
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -82,19 +80,19 @@ function formatAuthors(authors: string[]): string {
       <!-- Scrollable Grid Container -->
       <div
         id="publications-carousel"
-        class="overflow-x-auto scroll-smooth pb-4 scrollbar-hide"
+        class="overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth pb-4 scrollbar-hide"
         style="scrollbar-width: none; -ms-overflow-style: none;"
       >
         <!-- Grid that adapts based on screen size -->
-        <div class="grid grid-flow-col auto-cols-[100%] sm:auto-cols-[calc(50%-0.75rem)] lg:auto-cols-[calc(33.333%-1rem)] gap-6">
+        <div class="grid grid-flow-col auto-cols-[100%] md:auto-cols-[calc(50%-0.75rem)] lg:auto-cols-[calc(33.333%-1rem)] gap-6">
           {publications.map((pub) => (
             <a
-              href={pub.link || `https://doi.org/${pub.doi}`}
+              href={pub.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="group cursor-pointer"
+              class="group min-w-0 snap-start"
             >
-              <article class="relative bg-white rounded-xl p-4 sm:p-6 h-full flex flex-col transition-all duration-200 hover:shadow-lg border-2 border-slate-200 hover:border-primary hover:border-[3px] hover:translate-y-1 overflow-hidden">
+              <article class="relative bg-white rounded-xl p-4 sm:p-6 h-full flex flex-col transition-all duration-200 hover:shadow-lg border-2 border-slate-200 hover:border-primary overflow-hidden">
                 <!-- Accent bar on top -->
                 <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary/20 to-primary/5 transition-all duration-200"></div>
 
@@ -104,7 +102,7 @@ function formatAuthors(authors: string[]): string {
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
-                    {pub.year}
+                    {pub.year}{pub.label && ` · ${pub.label}`}
                   </span>
                   <svg class="w-4 h-4 text-slate-400 group-hover:text-primary transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -112,12 +110,12 @@ function formatAuthors(authors: string[]): string {
                 </div>
 
                 <!-- Title -->
-                <h3 class="text-base font-serif font-bold text-slate-900 mb-3 line-clamp-3 group-hover:text-primary transition-colors duration-200 leading-snug">
+                <h3 class="text-base font-serif font-bold text-slate-900 mb-3 group-hover:text-primary transition-colors duration-200 leading-snug">
                   {pub.title}
                 </h3>
 
                 <!-- Authors -->
-                <p class="text-xs text-slate-600 mb-3 line-clamp-2 leading-relaxed">
+                <p class="text-xs text-slate-600 mb-3 leading-relaxed">
                   {formatAuthors(pub.authors)}
                 </p>
 
@@ -125,12 +123,12 @@ function formatAuthors(authors: string[]): string {
                 <div class="flex-grow"></div>
 
                 <!-- Journal -->
-                <div class="pt-3 border-t border-slate-100 mt-2">
-                  <p class="text-xs font-semibold text-primary-dark italic line-clamp-1">
+                <div class:list={["pt-3 border-t border-slate-100 mt-2", pub.featured && "pr-14"]}>
+                  <p class="text-xs font-semibold text-primary-dark italic">
                     {pub.journal}
                   </p>
                   {pub.doi && (
-                    <p class="text-xs text-slate-400 mt-1.5 font-mono truncate">
+                    <p class="text-xs text-slate-600 mt-1.5 font-mono [overflow-wrap:anywhere]">
                       {pub.doi}
                     </p>
                   )}
@@ -153,13 +151,15 @@ function formatAuthors(authors: string[]): string {
       </div>
 
       <!-- Progress Indicators (dots) for mobile -->
-      <div class="flex justify-center gap-2 mt-6 md:hidden" id="pub-indicators">
+      <div class="flex justify-center mt-4 md:hidden" id="pub-indicators">
         {publications.map((_, index) => (
           <button
-            class="pub-indicator w-2 h-2 rounded-full bg-slate-300 transition-all duration-200"
-            data-index={index}
+            class="pub-indicator grid place-items-center w-8 h-8"
+            aria-current={index === 0 ? 'true' : undefined}
             aria-label={`Go to publication ${index + 1}`}
-          />
+          >
+            <span class="w-2 h-2 rounded-full bg-slate-300 transition-all duration-200"></span>
+          </button>
         ))}
       </div>
     </div>
@@ -167,7 +167,7 @@ function formatAuthors(authors: string[]): string {
     <!-- View All Publications Link -->
     <div class="text-center mt-12">
       <a
-        href="/publications"
+        href="/publications/"
         class="inline-flex items-center gap-2 text-primary hover:text-primary-dark font-medium transition-colors duration-200"
       >
         View all publications
@@ -185,140 +185,37 @@ function formatAuthors(authors: string[]): string {
     display: none;
   }
 
-  /* Line clamp utilities */
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .pub-indicator[aria-current="true"] span {
+    width: 1.25rem;
+    background-color: var(--color-primary);
   }
 </style>
 
 <script>
-  // Carousel scroll functionality
   const carousel = document.getElementById('publications-carousel');
-  const scrollLeftBtn = document.getElementById('pub-scroll-left');
-  const scrollRightBtn = document.getElementById('pub-scroll-right');
+  const previous = document.querySelector<HTMLButtonElement>('#pub-scroll-left');
+  const next = document.querySelector<HTMLButtonElement>('#pub-scroll-right');
   const indicators = document.querySelectorAll('.pub-indicator');
 
-  if (carousel && scrollLeftBtn && scrollRightBtn) {
-    let autoScrollInterval: number | null = null;
-    let isPaused = false;
+  if (carousel && previous && next) {
+    const cards = carousel.querySelectorAll('a');
 
-    // Calculate scroll amount based on screen size
-    function getScrollAmount(): number {
-      const width = window.innerWidth;
-      if (width < 640) return carousel.clientWidth; // Mobile: full width
-      if (width < 1024) return carousel.clientWidth / 2; // Tablet: half width
-      return carousel.clientWidth / 3; // Desktop: third width
-    }
+    // Include the grid gap when stepping through cards at each breakpoint.
+    const step = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : carousel.clientWidth;
+    const update = () => {
+      previous.disabled = carousel.scrollLeft <= 1;
+      next.disabled = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 1;
+      const active = Math.round(carousel.scrollLeft / step());
+      indicators.forEach((button, i) => button.setAttribute('aria-current', String(i === active)));
+    };
 
-    // Smooth continuous auto-scroll
-    function autoScroll() {
-      if (isPaused) return;
-
-      const isAtEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 10;
-
-      if (isAtEnd) {
-        // Go back to start
-        carousel.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        // Smooth scroll by 1 pixel
-        carousel.scrollLeft += 1;
-      }
-    }
-
-    // Start auto-scroll
-    function startAutoScroll() {
-      if (autoScrollInterval) return;
-      autoScrollInterval = window.setInterval(autoScroll, 30); // 30ms for smooth animation
-    }
-
-    // Stop auto-scroll
-    function stopAutoScroll() {
-      if (autoScrollInterval) {
-        clearInterval(autoScrollInterval);
-        autoScrollInterval = null;
-      }
-    }
-
-    // Pause/resume on hover
-    carousel.addEventListener('mouseenter', () => {
-      isPaused = true;
+    previous.addEventListener('click', () => carousel.scrollBy({ left: -step() }));
+    next.addEventListener('click', () => carousel.scrollBy({ left: step() }));
+    indicators.forEach((button, i) => {
+      button.addEventListener('click', () => carousel.scrollTo({ left: step() * i }));
     });
-
-    carousel.addEventListener('mouseleave', () => {
-      isPaused = false;
-    });
-
-    scrollLeftBtn.addEventListener('click', () => {
-      carousel.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
-      stopAutoScroll();
-      setTimeout(startAutoScroll, 3000); // Resume after 3 seconds
-    });
-
-    scrollRightBtn.addEventListener('click', () => {
-      carousel.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
-      stopAutoScroll();
-      setTimeout(startAutoScroll, 3000); // Resume after 3 seconds
-    });
-
-    // Update button states based on scroll position
-    function updateButtonStates() {
-      const isAtStart = carousel.scrollLeft <= 10;
-      const isAtEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 10;
-
-      scrollLeftBtn.disabled = isAtStart;
-      scrollRightBtn.disabled = isAtEnd;
-    }
-
-    // Update indicators
-    function updateIndicators() {
-      const scrollPercentage = carousel.scrollLeft / (carousel.scrollWidth - carousel.clientWidth);
-      const currentIndex = Math.round(scrollPercentage * (indicators.length - 1));
-
-      indicators.forEach((indicator, index) => {
-        if (index === currentIndex) {
-          indicator.classList.add('bg-primary', 'w-8');
-          indicator.classList.remove('bg-slate-300', 'w-2');
-        } else {
-          indicator.classList.remove('bg-primary', 'w-8');
-          indicator.classList.add('bg-slate-300', 'w-2');
-        }
-      });
-    }
-
-    carousel.addEventListener('scroll', () => {
-      updateButtonStates();
-      updateIndicators();
-    });
-
-    // Indicator click handlers
-    indicators.forEach((indicator, index) => {
-      indicator.addEventListener('click', () => {
-        const scrollAmount = (carousel.scrollWidth - carousel.clientWidth) / (indicators.length - 1) * index;
-        carousel.scrollTo({ left: scrollAmount, behavior: 'smooth' });
-        stopAutoScroll();
-        setTimeout(startAutoScroll, 3000); // Resume after 3 seconds
-      });
-    });
-
-    updateButtonStates(); // Initial state
-    updateIndicators(); // Initial state
-
-    // Start auto-scroll on load
-    startAutoScroll();
-
-    // Update on window resize
-    window.addEventListener('resize', () => {
-      updateButtonStates();
-    });
+    carousel.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 </script>
