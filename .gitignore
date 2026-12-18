@@ -24,3 +24,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local secrets and preview files
+.env.*
+!.env.example
+test-results/
+playwright-report/

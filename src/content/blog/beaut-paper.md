@@ -1,6 +1,7 @@
 ---
 title: "BEAUT: Using AI to Reveal Hidden Bile Acid Enzymes in the Gut Microbiome"
-date: "2025-01-20"
+date: "2025-11-19"
+archiveDate: true
 updated: "2026-12-17"
 excerpt: "A Cell paper introduces BEAUT, an AI pipeline that predicts over 600,000 bile-acid–modifying enzymes in the gut microbiome and uncovers a new bile acid that reshapes microbe–microbe interactions."
 image: "/images/blog/beaut-paper.jpg"

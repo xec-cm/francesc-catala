@@ -1,12 +1,10 @@
-version: '3.8'
-
 services:
   # Reverse Proxy & SSL
   traefik:
     image: traefik:v2.10
     container_name: traefik
     command:
-      - "--api.insecure=true"
+      - "--api.dashboard=false"
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
       - "--entrypoints.web.address=:80"
@@ -14,14 +12,11 @@ services:
       # SSL Configuration (Let's Encrypt)
       - "--certificatesresolvers.myresolver.acme.httpchallenge=true"
       - "--certificatesresolvers.myresolver.acme.httpchallenge.entrypoint=web"
-      # Replace with your real email for Let's Encrypt notifications
-      - "--certificatesresolvers.myresolver.acme.email=fcatalamoll@gmail.com"
+      - "--certificatesresolvers.myresolver.acme.email=${ACME_EMAIL:-}"
       - "--certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json"
     ports:
       - "80:80"
       - "443:443"
-      # Dashboard port (optional, secure in production)
-      - "8080:8080"
     volumes:
       - "letsencrypt:/letsencrypt"
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
@@ -29,11 +24,9 @@ services:
 
   # Web Application
   web:
-    image: francesccatala/francesc-catala:latest
+    image: francesccatala/francesc-catala:${SITE_TAG:-latest}
     container_name: francesc-catala_web
     restart: always
-    env_file:
-      - .env # Load environment variables from .env file on the server
     labels:
       - "traefik.enable=true"
       # HTTP Router
@@ -41,6 +34,7 @@ services:
       - "traefik.http.routers.web.entrypoints=web"
       # Redirect HTTP to HTTPS
       - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.permanent=true"
       - "traefik.http.routers.web.middlewares=redirect-to-https"
       # HTTPS Router
       - "traefik.http.routers.web-secure.rule=Host(`francesc-catala.com`, `www.francesc-catala.com`)"

@@ -1,30 +1,56 @@
 ---
 import "../styles/global.css";
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import caveat from '@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2?url';
+import playfair from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
+import { name, social } from '../data/hero.json';
 interface Props {
+  article?: { title: string; date: string; archiveDate?: boolean; updated?: string };
+  dimensions?: { width: number; height: number };
   title?: string;
+  noindex?: boolean;
   description?: string;
   image?: string;
   type?: "website" | "article";
 }
 
 const {
-  title = "Francesc Català-Moll - Microbiome Bioinformatics & Multi-omics",
-  description = "Bioinformatician working on microbiome-immune system interactions, multi-omics integration, reproducible research software, and AI-guided biological data analysis.",
-  image = "/og-image.svg",
+  title = "Francesc Català-Moll | Bioinformatics and microbial genomics",
+  description = "Francesc Català-Moll studies the gut microbiome and immune recovery during HIV treatment at IrsiCaixa and develops R packages for microbiome research and epigenetics.",
+  image = "/og-image.png",
+  dimensions = { width: 1200, height: 630 },
+  article,
+  noindex = false,
   type = "website",
 } = Astro.props;
 
 // Construct full URL for Open Graph image
 const siteURL = Astro.site || new URL("http://localhost:4321");
 let canonicalPath = Astro.url.pathname;
-if (!canonicalPath.endsWith("/")) {
+if (!canonicalPath.endsWith("/") && !canonicalPath.endsWith(".html")) {
   canonicalPath += "/";
 }
 const canonicalURL = new URL(canonicalPath, siteURL);
 const imageURL = new URL(image, siteURL);
+const person = {
+  "@type": "Person", "@id": new URL("/#person", siteURL), name,
+  alternateName: ["Xec Català", "Francesc Català"],
+  url: siteURL, image: new URL('/og-image.png', siteURL),
+  jobTitle: "Postdoctoral Researcher in Bioinformatics",
+  worksFor: { "@type": "Organization", name: "IrsiCaixa AIDS Research Institute" },
+  sameAs: [social.orcid, social.github, social.scholar, social.linkedin, social.twitter],
+};
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [person, ...(article ? [{
+    "@type": "BlogPosting", headline: article.title, description, image: imageURL,
+    author: { "@id": person["@id"] }, datePublished: article.archiveDate ? undefined : article.date,
+    dateModified: article.updated || article.date, mainEntityOfPage: canonicalURL,
+  }] : [])],
+};
 ---
 
 <!doctype html>
@@ -36,9 +62,10 @@ const imageURL = new URL(image, siteURL);
     <link rel="icon" type="image/x-icon" href="/1-2962cfe1.ico" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    {[inter, caveat, playfair].map(font => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin="anonymous" />)}
 
     <!-- Canonical URL -->
-    <link rel="canonical" href={canonicalURL} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={type} />
@@ -46,8 +73,8 @@ const imageURL = new URL(image, siteURL);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageURL} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={String(dimensions.width)} />
+    <meta property="og:image:height" content={String(dimensions.height)} />
     <meta property="og:site_name" content="Francesc Català-Moll" />
     <meta property="og:locale" content="en_US" />
 
@@ -72,136 +99,48 @@ const imageURL = new URL(image, siteURL);
       content="Francesc Català-Moll, Francesc Català, bioinformatics, microbiome, epigenetics, computational biology, multi-omics, data science, Xec Català"
     />
 
-    <!-- Schema.org JSON-LD for Person -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Francesc Català-Moll",
-        "alternateName": ["Xec Català", "Francesc Català"],
-        "disambiguatingDescription": "Bioinformatician and researcher in microbiome and epigenetics, distinct from the photographer Francesc Català-Roca.",
-        "url": "https://francesc-catala.com",
-        "image": "https://francesc-catala.com/og-image.svg",
-        "jobTitle": "Bioinformatician",
-        "description": "Bioinformatician working on microbiome-immune system interactions, multi-omics integration, reproducible research software, and AI-guided biological data analysis.",
-        "knowsAbout": [
-          "Bioinformatics",
-          "Microbiome Research",
-          "Epigenetics",
-          "Multi-omics",
-          "Computational Biology",
-          "Data Science",
-          "Bioconductor",
-          "Research Software"
-        ],
-        "sameAs": [
-          "https://twitter.com/fcatalamoll",
-          "https://github.com/xec-cm",
-          "https://www.linkedin.com/in/francesc-catala-moll",
-          "https://orcid.org/0000-0002-2354-8648",
-          "https://scholar.google.es/citations?user=BtCVHLgAAAAJ&hl"
-        ]
-      }
-    </script>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Preload hero image for faster initial render -->
-    <link rel="preload" href="/images/hero/hero.svg" as="image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
+    {article && <>
+      {!article.archiveDate && <meta property="article:published_time" content={article.date} />}
+      {article.updated && <meta property="article:modified_time" content={article.updated} />}
+    </>}
+    {noindex && <meta name="robots" content="noindex" />}
   </head>
-  <body class="min-h-screen bg-white text-slate-900 font-sans flex flex-col">
+  <body>
+    <a class="skip btn" href="#main">Skip to content</a>
     <Header />
-
-    <!-- Main content with top padding to account for fixed header -->
-    <main class="pt-20 flex-grow">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
-
     <Footer />
     <script>
-      // Scroll reveal animation
-      const observerOptions = {
-        root: null,
-        rootMargin: "0px",
-        threshold: 0.1,
-      };
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("reveal-visible");
-            observer.unobserve(entry.target); // Only animate once
+      // Start on entry, leaving all elements readable before JS and without it.
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('arriving');
+            observer.unobserve(entry.target);
           }
         });
-      }, observerOptions);
-
-      document.addEventListener("DOMContentLoaded", () => {
-        const revealElements = document.querySelectorAll(".reveal");
-        revealElements.forEach((el) => observer.observe(el));
-      });
+        document.querySelectorAll('.section-intro, .packages article, .posts article, main > .block-space:first-child > header')
+          .forEach(element => observer.observe(element));
+      }
     </script>
   </body>
 </html>
-
 <style is:global>
-  /* Global styles */
-  body {
-    font-family:
-      "Inter",
-      -apple-system,
-      BlinkMacSystemFont,
-      "Segoe UI",
-      Roboto,
-      sans-serif;
-    line-height: 1.6;
-    letter-spacing: 0;
-    background-color: white;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: "Playfair Display", serif;
-  }
-
-  .font-serif {
-    font-family: "Playfair Display", serif;
-  }
-
-  .font-sans {
-    font-family:
-      "Inter",
-      -apple-system,
-      BlinkMacSystemFont,
-      "Segoe UI",
-      Roboto,
-      sans-serif;
-  }
-
-  .font-handwritten {
-    font-family: "Caveat", cursive;
-  }
-
   /* Prose styles for markdown content */
   .prose {
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-sans), sans-serif;
     color: #475569;
   }
 
   .prose h2 {
-    font-family: "Playfair Display", serif;
+    font-family: var(--serif), serif;
     font-weight: 700;
     color: #1e293b;
-    font-size: 2rem;
+    font-size: clamp(1.55rem,4vw,2rem);
     margin-top: 3rem;
     margin-bottom: 1.25rem;
     padding-bottom: 0.5rem;
@@ -210,7 +149,7 @@ const imageURL = new URL(image, siteURL);
   }
 
   .prose h3 {
-    font-family: "Playfair Display", serif;
+    font-family: var(--serif), serif;
     font-weight: 700;
     color: #3d4435;
     font-size: 1.5rem;
@@ -220,7 +159,7 @@ const imageURL = new URL(image, siteURL);
   }
 
   .prose h4 {
-    font-family: "Playfair Display", serif;
+    font-family: var(--serif), serif;
     font-weight: 700;
     color: #1e293b;
     font-size: 1.25rem;
@@ -278,7 +217,8 @@ const imageURL = new URL(image, siteURL);
 
   .prose a {
     color: #617056;
-    text-decoration: none;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
     font-weight: 500;
     transition: all 0.2s;
   }
@@ -365,28 +305,4 @@ const imageURL = new URL(image, siteURL);
     background-color: #f8fafc;
   }
 
-  /* Scroll reveal animations */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition:
-      opacity 0.8s ease-out,
-      transform 0.8s ease-out;
-  }
-
-  .reveal-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Staggered delays for children if needed */
-  .reveal-delay-100 {
-    transition-delay: 500ms;
-  }
-  .reveal-delay-200 {
-    transition-delay: 200ms;
-  }
-  .reveal-delay-300 {
-    transition-delay: 300ms;
-  }
 </style>

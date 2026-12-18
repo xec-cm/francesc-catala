@@ -1,113 +1,129 @@
 ---
-import { getCollection } from 'astro:content';
-
-// Get all projects and sort by order
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+import { getCollection, render } from 'astro:content';
+import { sources } from '../lib/media';
+interface Props { detailed?: boolean }
+const { detailed = false } = Astro.props;
+const projects = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order);
+const archive = projects.filter(p => p.data.archived);
 ---
-
-<section id="projects" class="pt-10 pb-20 px-4 sm:px-6 lg:px-8 relative">
-  <!-- Decorative Separator -->
-  <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-4">
-    <div class="w-2 h-2 rounded-full bg-slate-300"></div>
-  </div>
-  <div class="absolute top-0 left-0 right-0 h-px bg-slate-200"></div>
-
-  <div class="max-w-7xl mx-auto">
-    <!-- Section Header -->
-    <div class="text-center mb-16">
-      <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-900 mb-4">
-        Featured Projects
-      </h2>
-      <p class="text-lg text-slate-600 font-sans max-w-2xl mx-auto">
-        Research tools and applications in bioinformatics and data analysis
-      </p>
+<section id="projects" class="shell block-space" class:list={{detailed}}>
+  {detailed ? (
+    <header>
+      <p class="eyebrow">Software and applications</p>
+      <h1>Projects</h1>
+      <p class="lead">I build tools for the questions that come up in my research. Try an example, read the documentation or explore the source code.</p>
+    </header>
+  ) : (
+    <div class="section-intro">
+      <h2>Featured Projects</h2>
+      <p>Research tools and applications in bioinformatics and data analysis</p>
     </div>
-
-    <!-- Projects Zig-Zag Layout -->
-    <div class="space-y-20 relative overflow-visible">
-      {projects.map((project, index) => {
-        const isEven = index % 2 === 0;
-        return (
-          <div class={`relative flex flex-col ${isEven ? 'lg:flex-row lg:pl-12' : 'lg:flex-row-reverse lg:pr-12'} gap-8 lg:gap-12 items-center`}>
-
-
-            <!-- Image Side -->
-            <div class="w-full lg:w-5/12 flex justify-center items-center group relative z-10">
-              <img
-                src={project.data.image}
-                alt={project.data.title}
-                loading="lazy"
-                class="h-48 sm:h-56 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-
-            <!-- Content Side -->
-            <div class="w-full lg:w-7/12 lg:text-left relative z-10">
-              <h3 class="text-2xl sm:text-3xl font-serif font-bold text-primary mb-4 hover:text-primary-dark transition-colors duration-200">
-                {project.data.title}
-              </h3>
-
-              <!-- Short description for mobile, full description for desktop -->
-              <p class="text-base text-slate-600 leading-relaxed mb-6 lg:hidden">
-                {project.data.short_description}
-              </p>
-              <p class="text-base text-slate-600 leading-relaxed mb-6 hidden lg:block">
-                {project.data.description}
-              </p>
-
-              {project.data.status && (
-                <a
-                  href={project.data.status.url}
-                  class="inline-block mb-4 text-sm font-medium text-primary-dark underline underline-offset-4 hover:text-primary"
-                >
-                  {project.data.status.label}
-                </a>
-              )}
-
-              <!-- Technologies -->
-              <div class="flex flex-wrap gap-2 mb-6">
-                {project.data.technologies.map((tech) => (
-                  <span class="px-3 py-1 bg-slate-100 text-slate-700 text-sm font-medium rounded-full border border-slate-200 transition-colors duration-200 hover:bg-primary/10 hover:text-primary-dark hover:border-primary/20">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <!-- Links -->
-              <div class="flex gap-4">
-                {project.data.github && (
-                  <a
-                    href={project.data.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors duration-200 shadow-md hover:shadow-lg"
-                    aria-label={`Code for ${project.data.title}`}
-                  >
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+  )}
+  <div class="packages">
+    {projects.filter(p => !p.data.archived).map(async (project) => {
+      const {id, data:p} = project;
+      const Heading = detailed ? 'h2' : 'h3';
+      const example = detailed ? await render(project) : null;
+      const Content = example?.Content;
+      return (
+        <article id={id}>
+          <img {...sources(p.image)} alt="" width="140" height="140" loading="lazy" sizes={detailed ? '140px' : '224px'} />
+          <div class="body">
+            <Heading>{p.title}</Heading>
+            {p.status && <a class="state" href={p.status.url}>{p.status.label} ↗</a>}
+            <p class="description">{p.description}</p>
+            {!detailed && <>
+              <p class="short">{p.short_description}</p>
+              <ul class="tech">{p.technologies.map(tech => <li>{tech}</li>)}</ul>
+            </>}
+            <div class="actions">
+              <a class="btn code" href={p.github} aria-label={`GitHub for ${p.title}`}>
+                <svg aria-hidden="true" width="17" height="17" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                     </svg>
-                    Code
-                  </a>
-                )}
-                {project.data.demo && (
-                  <a
-                    href={project.data.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors duration-200 shadow-md hover:shadow-lg"
-                    aria-label={`Website for ${project.data.title}`}
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                    Website
-                  </a>
-                )}
-              </div>
+                GitHub
+              </a>
+              <a class="btn" href={p.demo} aria-label={`Docs for ${p.title}`}>Docs ↗</a>
+              {!detailed && <a class="text-link" href={`/projects/#${id}-example`} aria-label={`Example for ${p.title}`}>Example</a>}
+              {detailed && p.citation && <a class="text-link" href={`https://doi.org/${p.citation}`}>Cite {p.title} ↗</a>}
             </div>
+            {Content && <details id={`${id}-example`}>
+              <summary>R example</summary>
+              <div class="prose"><Content /></div>
+            </details>}
           </div>
-        );
-      })}
-    </div>
+        </article>
+      )
+    })}
   </div>
+  {!detailed && <p class="section-end"><a href="/projects/">View all projects <span aria-hidden="true">→</span></a></p>}
+  {detailed && archive.map(({data:p,id}) => (
+    <article id={id} class="archive">
+      <img {...sources(p.image)} sizes="(max-width: 700px) 90vw, 360px" width="1899" height="985" loading="lazy" alt="CovidTag dashboard showing historical variant frequencies in Spain" />
+      <div>
+        <p class="eyebrow">Project archive</p>
+        <h2>{p.title}</h2>
+        <p>{p.description}</p>
+        <p>{p.technologies.join(' · ')}</p>
+        <a class="text-link" href={p.github}>Source code ↗</a>
+      </div>
+    </article>
+  ))}
 </section>
+<script>
+  function showExample() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement && target.closest('#projects')) {
+      target.open = true;
+      target.closest('article')?.scrollIntoView();
+    }
+  }
+  showExample();
+  window.addEventListener('hashchange', showExample);
+</script>
+<style>
+  #projects:not(.detailed) {max-width:1160px;padding-top:clamp(24px,2.6vw,40px)}
+  .packages {display:grid;gap:72px}
+  .packages article {display:flex;align-items:center;gap:5%}
+  .packages article:nth-child(even) {flex-direction:row-reverse}
+  .body {width:100%;min-width:0;flex:1}
+  .packages img {width:40%;height:224px;object-fit:contain;transition:transform .35s ease}
+  .packages article:hover img {transform:scale(1.05)}
+  h3 {font-size:1.875rem;color:var(--olive)}
+  .state {display:inline-block;font-size:.88rem;margin-top:8px;color:var(--color-primary-dark);font-weight:600}
+  .state:hover {text-decoration:underline}
+  article p:not(.eyebrow) {margin:14px 0 22px;color:var(--muted)}
+  .short {display:none}
+  .actions {font-size:.92rem;gap:12px 16px}
+  .btn {padding:9px 16px;min-height:42px;font-weight:500;gap:8px}
+  .code {background:#0f172a}
+  .code:hover {background:#334155}
+  .tech {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .tech li {border-radius:24px;padding:4px 12px;font-size:.875rem;background:#f1f5f9;color:#334155;border:1px solid var(--line);transition:background .2s}
+  .tech li:hover {background:#6170561a}
+  .detailed {max-width:990px}
+  .detailed .packages {margin-top:42px;gap:26px}
+  .detailed article {padding:32px;display:grid;grid-template-columns:20% minmax(0,1fr);gap:5%;border:2px solid var(--line);border-radius:12px;transition:box-shadow .25s,border-color .25s}
+  .detailed article:is(:hover,:focus-within) {border-color:var(--olive);box-shadow:0 12px 22px #0f172a0e}
+  .detailed article h2 {font:600 2.1rem/1.1 var(--font-handwritten);color:var(--olive)}
+  .detailed .packages img {width:140px;height:160px;margin:6px auto}
+  .detailed .archive {grid-template-columns:36% minmax(0,1fr);align-items:center;margin-top:26px}
+  .archive img {width:100%;height:auto;border-radius:10px}
+  details {margin-top:22px;width:100%;padding:13px 20px;background:#edf2e8;border-radius:8px}
+  details :global(pre) {max-width:100%;padding:16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+  summary {font-weight:600;color:var(--olive)}
+  @media(max-width:900px){
+    #projects:not(.detailed) .description {display:none}
+    .short {display:block}
+    .packages img {width:32%;height:180px}
+  }
+  @media(max-width:680px){
+    .packages {gap:48px}
+    .packages article,.packages article:nth-child(even),.detailed .archive {display:flex;flex-direction:column;gap:0;align-items:stretch}
+    .packages img,.detailed .packages img {width:100%;height:165px;margin:0 auto 18px}
+    .detailed article {padding:20px}
+    .detailed .packages img {height:118px}
+    .archive img {margin-bottom:20px}
+    .btn {padding-inline:13px}
+  }
+</style>

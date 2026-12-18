@@ -1,96 +1,62 @@
 ---
-import { getCollection } from 'astro:content';
-
-// Get all blog posts (excluding drafts) and sort by date, most recent first
-const allPosts = await getCollection('blog', ({ data }) => {
-  return data.draft !== true;
-});
-
-// Sort by date (most recent first) and take only 3 posts
-const posts = allPosts
-  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
-  .slice(0, 3);
-
-// Format date helper
-function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-}
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, topic } from '../lib/writing';
+import { sources } from '../lib/media';
+interface Props { posts: CollectionEntry<'blog'>[]; compact?: boolean; grouped?: boolean }
+const { posts, compact = false, grouped = false } = Astro.props;
+const Heading = compact || grouped ? 'h3' : 'h2';
 ---
-
-<section class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-  <div class="max-w-7xl mx-auto">
-    <!-- Section Header -->
-    <div class="text-center mb-16">
-      <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-900 mb-4">
-        Recent Posts
-      </h2>
-      <p class="text-lg text-slate-600 font-sans max-w-2xl mx-auto">
-        Thoughts on bioinformatics, data analysis, and research
-      </p>
-    </div>
-
-    <!-- Grid Layout - Single Row -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {posts.map((post) => (
-        <article class="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 border border-slate-200 hover:border-primary/40 flex flex-col">
-          {post.data.image && (
-            <div class="overflow-hidden bg-gradient-to-br from-slate-100 to-slate-50 h-48 flex-shrink-0">
-              <img
-                src={post.data.image}
-                alt={post.data.title}
-                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                loading="lazy"
-              />
-            </div>
-          )}
-
-          <div class="p-6 flex flex-col flex-1">
-            <time class="text-xs text-slate-500 font-sans uppercase tracking-wide">
-              {formatDate(post.data.date)}
-            </time>
-
-            <h3 class="font-serif font-bold text-slate-900 mt-3 mb-3 group-hover:text-primary transition-colors duration-200 leading-snug text-xl line-clamp-2">
-              <a href={`/blog/${post.id}`} class="hover:underline">
-                {post.data.title}
-              </a>
-            </h3>
-
-            <p class="text-slate-600 text-sm font-sans leading-relaxed mb-4 line-clamp-3 flex-1">
-              {post.data.excerpt}
-            </p>
-
-            {post.data.tags && post.data.tags.length > 0 && (
-              <div class="flex flex-wrap gap-2 mt-auto">
-                {post.data.tags.slice(0, 2).map((tag) => (
-                  <a
-                    href={`/blog/tag/${tag}`}
-                    class="px-2.5 py-1 bg-primary/10 text-primary-dark text-xs font-medium rounded-full border border-primary/20 hover:bg-primary hover:text-white transition-colors duration-200"
-                    onclick="event.stopPropagation()"
-                  >
-                    {tag}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-        </article>
-      ))}
-    </div>
-
-    <!-- View All Link -->
-    {posts.length > 0 && (
-      <div class="text-center mt-12">
-        <a
-          href="/blog"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark transition-colors duration-200 shadow-md hover:shadow-lg"
-        >
-          View All Posts
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-          </svg>
-        </a>
+<div class:list={['posts',{compact, grouped}]}>
+  {posts.map(({id,data}) => (
+    <article>
+      <a href={`/blog/${id}/`} class="story">
+        <div class:list={['thumb',{cover:id === 'what-is-microbiome'}]}>
+          <img {...sources(data.image)} sizes={grouped ? "192px" : compact ? '(max-width: 760px) 90vw, 370px' : '(max-width: 760px) 90vw, 475px'} width="480" height="250" alt="" loading="lazy" />
+        </div>
+        <Heading>{data.title}</Heading>
+      </a>
+      {!compact && <p>{data.excerpt}</p>}
+      <div class="info">
+        <time datetime={data.date}>{data.archiveDate && 'Archived '}{formatDate(data.date)}</time>
+        {data.tags.slice(0,2).map(t => <a href={`/blog/tag/${t}/`}>{topic(t)}</a>)}
       </div>
-    )}
-  </div>
-</section>
+    </article>
+  ))}
+</div>
+<style>
+  .posts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px 35px}
+  .compact {grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+  article {display:flex;flex-direction:column;min-width:0}
+  .story {display:block}
+  .story:hover {color:var(--olive);text-decoration:underline}
+  .thumb {aspect-ratio:2/1;background:white;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:20px}
+  img {width:100%;height:100%;object-fit:contain}
+  .cover img {object-fit:cover}
+  h2,h3 {font-size:clamp(1.37rem,2.1vw,1.9rem);line-height:1.28;margin-bottom:12px;text-wrap:pretty}
+  .compact h3 {font-size:1.35rem}
+  p {color:var(--muted);margin-bottom:12px}
+  .info {display:flex;flex-wrap:wrap;gap:4px 15px;align-items:center;margin-top:auto;font-size:.81rem;color:var(--muted)}
+  article {border-radius:12px;overflow:hidden;border:2px solid var(--line);transition:border-color .25s,box-shadow .25s}
+  article:is(:hover,:focus-within) {border-color:var(--olive);box-shadow:0 8px 20px #0f172a10}
+  article .thumb {border:0;border-bottom:1px solid var(--line);border-radius:0}
+  .story:focus-visible {outline-offset:-4px}
+  article img {transition:transform .35s ease}
+  article:hover img {transform:scale(1.05)}
+  article :is(h2,h3,p,.info) {padding-inline:22px}
+  .info {padding-bottom:18px}
+  .compact .info time {width:100%}
+  .info a {display:inline-flex;align-items:center;min-height:32px;text-decoration:underline;color:var(--olive)}
+  @media(max-width:760px){.posts,.compact{grid-template-columns:1fr}}
+  .grouped {grid-template-columns:1fr;gap:26px}
+  .grouped article {position:relative;padding:20px 218px 16px 0;border:0;border-left:4px solid var(--line);border-radius:0}
+  .grouped article:is(:hover,:focus-within) {box-shadow:none;background:var(--wash);border-color:var(--olive)}
+  .grouped h3 {font-size:1.22rem}
+  .grouped p {font-size:.92rem}
+  .grouped .thumb {position:absolute;right:10px;width:192px;top:50%;transform:translateY(-50%);border:0;border-radius:8px}
+  .grouped .info {padding-bottom:0}
+  @media(max-width:700px){
+    .grouped article {padding-right:0}
+    .grouped .thumb {display:none}
+    .grouped article :is(h3,p,.info) {padding-inline:16px 4px}
+  }
+</style>

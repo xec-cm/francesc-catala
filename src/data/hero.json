@@ -1,37 +1,8 @@
 {
   "name": "Francesc Català-Moll",
-  "title": "Uncovering microbiome–immune system interactions",
-  "greeting": "Hi there",
-  "description": [
-    {
-      "type": "text",
-      "content": "I’m a bioinformatician specialising in microbiome research, epigenetics and multi-omics integration. I study how microbial communities interact with the immune system and influence infection, inflammation and health, translating complex biological signals into clear, interpretable insights."
-    },
-    {
-      "type": "custom",
-      "parts": [
-        "I build reproducible analytical pipelines and scalable data workflows that support both academic teams and industry partners. My experience covers microbial genomics, resistome profiling, epigenomics and multi-omic integration, along with the development of R/Bioconductor tools such as ",
-        {
-          "type": "link",
-          "text": "dar",
-          "url": "https://microbialgenomics-irsicaixaorg.github.io/dar/"
-        },
-        " and ",
-        {
-          "type": "link",
-          "text": "biocroxytest",
-          "url": "https://xec-cm.github.io/biocroxytest/"
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "content": "I also apply machine learning and modern AI to reveal patterns that classical analyses overlook—from predictive modelling to biomarker discovery. My goal is to provide actionable, data-driven evidence that accelerates research, strengthens decision-making and drives innovation in infectious diseases, immunology and precision health."
-    }
-  ],
   "image": {
     "src": "/images/hero/hero.svg",
-    "alt": "Francesc Català-Moll"
+    "alt": "Illustration of Francesc holding a monstera"
   },
   "social": {
     "github": "https://github.com/xec-cm",

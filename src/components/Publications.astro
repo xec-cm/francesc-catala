@@ -1,23 +1,7 @@
 ---
 import { publications as publicationsData } from '../data/publicationList';
 
-const selectedPublicationIds = [
-  "Catala_Moll_2026",
-  "Catala_Moll_2026_NI",
-  "Hejndorf_2026",
-  "Tarres_Freixas_2026",
-  "Farre_Badia_2025",
-  "Munoz_Lopez_2025",
-  "Catala_Moll_2025",
-  "Borgognone_2022_NPJ",
-];
-
-const publicationMap = new Map(publicationsData.map((pub) => [pub.id, pub]));
-const publications = selectedPublicationIds.map((id) => {
-  const pub = publicationMap.get(id);
-  if (!pub) throw new Error(`Unknown selected publication: ${id}`);
-  return pub;
-});
+const publications = [...publicationsData].sort((a,b) => b.year-a.year);
 
 // Helper function to format authors list
 function formatAuthors(authors: string[]): string {
@@ -35,187 +19,271 @@ function formatAuthors(authors: string[]): string {
 }
 ---
 
-<section class="pt-20 pb-24 px-4 sm:px-6 lg:px-8 relative">
-  <!-- Decorative Separator -->
-  <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-4">
-    <div class="w-2 h-2 rounded-full bg-slate-300"></div>
-  </div>
-  <div class="absolute top-0 left-0 right-0 h-px bg-slate-200"></div>
-
-  <div class="mx-auto" style="max-width: 88rem;">
-    <!-- Section Header -->
-    <div class="text-center mb-12">
-      <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-900 mb-4">
-        Selected Publications
-      </h2>
-      <p class="text-lg text-slate-600 font-sans max-w-2xl mx-auto">
-        A curated set of recent and representative papers in microbiome,
-        infectious disease and computational biology
-      </p>
+<section class="block-space border-y border-slate-200" aria-labelledby="publication-heading">
+  <div class="shell">
+    <div class="section-intro">
+      <h2 id="publication-heading">Publications</h2>
+      <p>Research on the microbiome, infectious diseases and epigenetics</p>
     </div>
-
-    <!-- Carousel Container -->
-    <div class="relative md:px-10">
-      <!-- Navigation Buttons -->
-      <button
-        id="pub-scroll-left"
-        class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 z-10 bg-white hover:bg-slate-50 text-slate-700 rounded-full p-3 shadow-lg transition-all duration-200 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed"
-        aria-label="Previous publication" disabled
-      >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    <div id="pub-controls" hidden>
+      <button id="pub-scroll-left" aria-label="Previous publication" aria-controls="publications-carousel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
       </button>
-
-      <button
-        id="pub-scroll-right"
-        class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 z-10 bg-white hover:bg-slate-50 text-slate-700 rounded-full p-3 shadow-lg transition-all duration-200 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed"
-        aria-label="Next publication"
-      >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      <span class="count"><span id="pub-position">1</span> / {publications.length}</span>
+      <button id="pub-scroll-right" aria-label="Next publication" aria-controls="publications-carousel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
         </svg>
       </button>
-
-      <!-- Scrollable Grid Container -->
-      <div
-        id="publications-carousel"
-        class="overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth pb-4 scrollbar-hide"
-        style="scrollbar-width: none; -ms-overflow-style: none;"
-      >
-        <!-- Grid that adapts based on screen size -->
-        <div class="grid grid-flow-col auto-cols-[100%] md:auto-cols-[calc(50%-0.75rem)] lg:auto-cols-[calc(33.333%-1rem)] gap-6">
-          {publications.map((pub) => (
-            <a
-              href={pub.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group min-w-0 snap-start"
-            >
-              <article class="relative bg-white rounded-xl p-4 sm:p-6 h-full flex flex-col transition-all duration-200 hover:shadow-lg border-2 border-slate-200 hover:border-primary overflow-hidden">
-                <!-- Accent bar on top -->
-                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary/20 to-primary/5 transition-all duration-200"></div>
-
-                <!-- Year Badge -->
-                <div class="flex items-center justify-between mb-4 mt-2">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/5 text-primary-dark rounded-lg text-xs font-semibold border border-primary/10">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                    {pub.year}{pub.label && ` · ${pub.label}`}
-                  </span>
-                  <svg class="w-4 h-4 text-slate-400 group-hover:text-primary transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </div>
-
-                <!-- Title -->
-                <h3 class="text-base font-serif font-bold text-slate-900 mb-3 group-hover:text-primary transition-colors duration-200 leading-snug">
-                  {pub.title}
-                </h3>
-
-                <!-- Authors -->
-                <p class="text-xs text-slate-600 mb-3 leading-relaxed">
-                  {formatAuthors(pub.authors)}
-                </p>
-
-                <!-- Spacer -->
-                <div class="flex-grow"></div>
-
-                <!-- Journal -->
-                <div class:list={["pt-3 border-t border-slate-100 mt-2", pub.featured && "pr-14"]}>
-                  <p class="text-xs font-semibold text-primary-dark italic">
-                    {pub.journal}
-                  </p>
-                  {pub.doi && (
-                    <p class="text-xs text-slate-600 mt-1.5 font-mono [overflow-wrap:anywhere]">
-                      {pub.doi}
-                    </p>
-                  )}
-                </div>
-
-                <!-- Featured Badge -->
-                {pub.featured && (
-                  <div class="absolute bottom-4 right-4">
-                    <img
-                      src="/1-2962cfe1.ico"
-                      alt="Featured publication"
-                      class="w-12 h-12 object-contain group-hover:scale-110 transition-all duration-300"
-                    />
-                  </div>
-                )}
-              </article>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <!-- Progress Indicators (dots) for mobile -->
-      <div class="flex justify-center mt-4 md:hidden" id="pub-indicators">
-        {publications.map((_, index) => (
-          <button
-            class="pub-indicator grid place-items-center w-8 h-8"
-            aria-current={index === 0 ? 'true' : undefined}
-            aria-label={`Go to publication ${index + 1}`}
+      <button id="autoplay" aria-controls="publications-carousel">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+          <path d="M3 2h3v12H3zm7 0h3v12h-3z" />
+        </svg>
+        <span>Pause slideshow</span>
+      </button>
+    </div>
+    <div id="publications-carousel" class="overflow-x-auto snap-x snap-mandatory pb-4">
+      <div class="grid grid-flow-col auto-cols-[100%] md:auto-cols-[calc(50%-0.75rem)] lg:auto-cols-[calc(33.333%-1rem)] gap-6">
+        {publications.map((pub, index) => (
+          <a
+            href={pub.url}
+            data-position={index + 1}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group min-w-0 snap-start focus-visible:outline-offset-[-4px]"
           >
-            <span class="w-2 h-2 rounded-full bg-slate-300 transition-all duration-200"></span>
-          </button>
+            <article class="relative bg-white rounded-xl p-4 sm:p-6 h-full flex flex-col transition-all duration-200 hover:shadow-lg border-2 border-slate-200 hover:border-primary overflow-hidden">
+              <!-- Accent bar on top -->
+              <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary/20 to-primary/5 transition-all duration-200"></div>
+
+              <!-- Year Badge -->
+              <div class="flex items-center justify-between mb-4 mt-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/5 text-primary-dark rounded-lg text-xs font-semibold border border-primary/10">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  {pub.year}{pub.entryType !== "article" && ` · ${pub.label}`}
+                </span>
+                <svg class="w-4 h-4 text-slate-600 group-hover:text-primary transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </div>
+
+              <!-- Title -->
+              <h3 class="text-base font-serif font-bold text-slate-900 mb-3 group-hover:text-primary transition-colors duration-200 leading-snug">
+                {pub.title}
+              </h3>
+
+              <!-- Authors -->
+              <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                {formatAuthors(pub.authors)}
+              </p>
+
+              <!-- Spacer -->
+              <div class="flex-grow"></div>
+
+              <!-- Journal -->
+              <div class:list={["pt-3 border-t border-slate-100 mt-2", pub.featured && "pr-14"]}>
+                <p class="text-xs font-semibold text-primary-dark italic">
+                  {pub.journal}
+                </p>
+                {pub.doi && (
+                  <p class="text-xs text-slate-600 mt-1.5 font-mono [overflow-wrap:anywhere]">
+                    {pub.doi}
+                  </p>
+                )}
+              </div>
+
+              <!-- Featured Badge -->
+              {pub.featured && (
+                <div class="absolute bottom-4 right-4">
+                  <img
+                    src="/1-2962cfe1.ico"
+                    alt="Featured publication"
+                    class="w-12 h-12 object-contain group-hover:scale-110 transition-all duration-300"
+                  />
+                </div>
+              )}
+            </article>
+          </a>
         ))}
       </div>
     </div>
-
-    <!-- View All Publications Link -->
-    <div class="text-center mt-12">
-      <a
-        href="/publications/"
-        class="inline-flex items-center gap-2 text-primary hover:text-primary-dark font-medium transition-colors duration-200"
-      >
-        View all publications
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-        </svg>
-      </a>
-    </div>
+    <p class="section-end"><a href="/publications/">View all publications <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
-
 <style>
-  /* Hide scrollbar */
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-
-  .pub-indicator[aria-current="true"] span {
-    width: 1.25rem;
-    background-color: var(--color-primary);
+  .section-intro {margin-bottom:20px}
+  #pub-controls {display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:20px;color:var(--muted);font-size:.875rem}
+  #pub-controls button {display:flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;border-radius:20px}
+  #pub-controls button:hover {background:var(--wash);color:var(--color-primary-dark)}
+  .count {font-variant-numeric:tabular-nums;min-width:58px;text-align:center}
+  #pub-position {font-weight:600;color:var(--ink)}
+  #autoplay {width:152px}
+  #publications-carousel {scrollbar-width:none;overflow-anchor:none}
+  #publications-carousel.flowing {scroll-snap-type:none}
+  #publications-carousel::-webkit-scrollbar {display:none}
+  #publications-carousel h3 {font-size:1.2rem;line-height:1.34;text-wrap:pretty;letter-spacing:-.012em;overflow-wrap:anywhere}
+  #publications-carousel article {border:2px solid var(--line);border-radius:12px}
+  #publications-carousel a:is(:hover,:focus-visible) article {border-color:var(--olive)}
+  .section-end {margin-top:16px}
+  @media(max-width:370px) {
+    #pub-controls {gap:0;font-size:.81rem}
+    #autoplay {width:132px}
   }
 </style>
 
 <script>
-  const carousel = document.getElementById('publications-carousel');
-  const previous = document.querySelector<HTMLButtonElement>('#pub-scroll-left');
-  const next = document.querySelector<HTMLButtonElement>('#pub-scroll-right');
-  const indicators = document.querySelectorAll('.pub-indicator');
+  const track = document.getElementById('publications-carousel')!;
+  const grid = track.firstElementChild as HTMLElement;
+  const controls = document.getElementById('pub-controls')!;
+  const counter = document.getElementById('pub-position')!;
+  const autoplay = document.getElementById('autoplay')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const msPerCard = 5200;
+  let playing = !reduced.matches;
+  let visible = false;
+  let hovered = false;
+  let frame = 0;
+  let lastTime = 0;
+  let width = 0;
+  let count = 0;
+  let position = 0;
+  let heldAt = 0;
+  let active: HTMLAnchorElement | undefined;
 
-  if (carousel && previous && next) {
-    const cards = carousel.querySelectorAll('a');
+  const cards = () => Array.from(grid.children) as HTMLAnchorElement[];
+  const current = () => Math.round(track.scrollLeft / width);
 
-    // Include the grid gap when stepping through cards at each breakpoint.
-    const step = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : carousel.clientWidth;
-    const update = () => {
-      previous.disabled = carousel.scrollLeft <= 1;
-      next.disabled = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 1;
-      const active = Math.round(carousel.scrollLeft / step());
-      indicators.forEach((button, i) => button.setAttribute('aria-current', String(i === active)));
-    };
+  function update() {
+    const start = current();
+    if (active === grid.children[start]) return;
+    const links = cards();
+    active = links[start];
+    counter.textContent = active.dataset.position!;
+    links.forEach((card, i) => {card.tabIndex = i >= start && i < start+count ? 0 : -1});
+  }
 
-    previous.addEventListener('click', () => carousel.scrollBy({ left: -step() }));
-    next.addEventListener('click', () => carousel.scrollBy({ left: step() }));
-    indicators.forEach((button, i) => {
-      button.addEventListener('click', () => carousel.scrollTo({ left: step() * i }));
-    });
-    carousel.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+  // Recycle offscreen cards while retaining the fractional position in the row.
+  function wrap(offset: number) {
+    const chunk = Math.floor(grid.childElementCount / 2);
+    if (chunk <= count) return offset;
+    if (offset < 0.01) {
+      grid.prepend(...cards().slice(-chunk));
+      return offset + chunk;
+    }
+    if (offset >= grid.childElementCount - count - 0.01) {
+      grid.append(...cards().slice(0,chunk));
+      return offset - chunk;
+    }
+    return offset;
+  }
+
+  function align(index: number) {
+    heldAt = NaN;
+    track.scrollTo({left:index*width,behavior:reduced.matches ? 'instant' : 'smooth'});
+  }
+
+  function settle() {
+    if (track.classList.contains('flowing')) {
+      // Keep the link under the pointer until the visitor actually scrolls.
+      if (playing || Math.abs(track.scrollLeft-heldAt) < 1) return;
+      if (Math.abs(current()*width-track.scrollLeft) > 1) {
+        align(current());
+        return;
+      }
+      track.classList.remove('flowing');
+    }
+    const index = current();
+    position = wrap(index);
+    if (index !== position) track.scrollLeft = position * width;
     update();
+  }
+
+  function measure() {
+    const first = grid.children[0].getBoundingClientRect();
+    width = grid.children[1].getBoundingClientRect().left - first.left;
+    count = Math.round(track.clientWidth / width);
+    active = undefined;
+    position = Math.min(Math.round(position),grid.childElementCount-count);
+    track.scrollLeft = position * width;
+    settle();
+    update();
+  }
+
+  // Keep the cadence independent of refresh rate. With one visible card,
+  // ease through the centre so the title stays readable for longer.
+  function tick(now: number) {
+    const dt = lastTime ? Math.min(now-lastTime, 64) : 0;
+    lastTime = now;
+    position = wrap(position + dt / msPerCard);
+    const phase = 2 * Math.PI * position;
+    const offset = count === 1 ? position - .94*Math.sin(phase)/(2*Math.PI) : position;
+    const left = offset * width;
+    track.scrollLeft = Math.round(left);
+    // Native scrolling rounds to whole pixels. Preserve subpixel motion.
+    grid.style.transform = `translate3d(${Math.round(left)-left}px,0,0)`;
+    frame = requestAnimationFrame(tick);
+  }
+
+  function schedule() {
+    cancelAnimationFrame(frame);
+    lastTime = 0;
+    if (!playing || !visible || hovered || document.hidden) return;
+    track.classList.add('flowing');
+    frame = requestAnimationFrame(tick);
+  }
+
+  function setPlaying(play: boolean) {
+    playing = play;
+    autoplay.querySelector('span')!.textContent = play ? 'Pause slideshow' : 'Play slideshow';
+    autoplay.querySelector('path')!.setAttribute('d', play ? 'M3 2h3v12H3zm7 0h3v12h-3z' : 'M3 1l11 7-11 7z');
+    if (!playing) {
+      heldAt = track.scrollLeft;
+      position = heldAt / width;
+      grid.style.transform = '';
+    } else {
+      position = current();
+    }
+    schedule();
+  }
+
+  if (grid.childElementCount > 1) {
+    controls.hidden = false;
+    measure();
+    setPlaying(playing);
+    autoplay.addEventListener('click',()=>{
+      setPlaying(!playing);
+      if (!playing) align(current());
+    });
+    for (const [id,direction] of [['pub-scroll-left',-1],['pub-scroll-right',1]] as const) {
+      document.getElementById(id)!.addEventListener('click',()=>{
+        setPlaying(false);
+        settle();
+        align(current()+direction);
+      });
+    }
+    track.addEventListener('scroll',()=>{
+      if (!track.classList.contains('flowing')) position = current();
+      update();
+    },{passive:true});
+    track.addEventListener('scrollend',settle);
+    track.addEventListener('focusin',event=>{
+      setPlaying(false);
+      if ((event.target as HTMLElement).matches(':focus-visible')) align(current());
+    });
+    track.addEventListener('pointerdown',()=>setPlaying(false));
+    track.addEventListener('wheel',event=>{if (event.deltaX) setPlaying(false)}, {passive:true});
+    track.addEventListener('mouseenter',()=>{hovered=true; schedule()});
+    track.addEventListener('mouseleave',()=>{hovered=false; schedule()});
+    new ResizeObserver(measure).observe(track);
+    document.addEventListener('visibilitychange',schedule);
+    reduced.addEventListener('change',()=>setPlaying(false));
+    new IntersectionObserver(([entry])=>{
+      visible = entry.intersectionRatio >= .45;
+      schedule();
+    }, {threshold:.45}).observe(track);
   }
 </script>

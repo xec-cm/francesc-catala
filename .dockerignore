@@ -1,0 +1,10 @@
+.git
+.env*
+dist
+.astro
+node_modules
+public/cv
+.DS_Store
+test-results
+playwright-report
+output

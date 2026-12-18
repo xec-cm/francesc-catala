@@ -1,6 +1,7 @@
 ---
 title: "Protein Binding Pockets: Structure, Dynamics and AI-Based Prediction"
-date: "2025-02-10"
+date: "2025-11-19"
+archiveDate: true
 updated: "2026-12-17"
 excerpt: "A deep dive into what binding pockets are, how they shape enzyme function, and how modern AI and structure prediction tools let us map them at scale."
 image: "/images/blog/protein-pockets.png"

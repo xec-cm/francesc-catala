@@ -1,16 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
-import ResearchFocus from '../components/ResearchFocus.astro';
 import Projects from '../components/Projects.astro';
 import BlogPreview from '../components/BlogPreview.astro';
 import Publications from '../components/Publications.astro';
 ---
-
 <Layout>
-	<Hero />
-	<ResearchFocus />
-	<Projects />
-	<Publications />
-	<BlogPreview />
+  <Hero />
+  <Projects />
+  <Publications />
+  <BlogPreview />
+  <section class="shell actions border-t border-[#d6ded2] py-12 justify-between">
+    <h2>Have a research question in mind?</h2>
+    <a class="btn" href="/contact/">Discuss a collaboration <span aria-hidden="true">→</span></a>
+  </section>
 </Layout>

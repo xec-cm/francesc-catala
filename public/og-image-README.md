@@ -1,9 +1,6 @@
-# Open Graph Image
+# Social preview
 
-The default Open Graph image is `public/og-image.svg`.
-
-- Size: 1200 x 630
-- Used by: `src/layouts/Layout.astro`
-- Fallback for blog posts without a dedicated image: `src/pages/blog/[slug].astro`
-
-Update `og-image.svg` whenever the site's positioning or primary visual identity changes.
+The default 1200 × 630 image is `public/og-image.png`. Rebuild it with
+`pnpm build && pnpm share-card && pnpm build` after changing the home page.
+The script uses the local Playwright Chromium installation or Chrome.
+Article cards use their own illustrations and report their actual dimensions.

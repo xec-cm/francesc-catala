@@ -13,7 +13,11 @@
     "volume": "27",
     "number": "12",
     "pages": "2380–2382",
-    "tags": [],
+    "tags": [
+      "Microbiome",
+      "HIV",
+      "Immunology"
+    ],
     "featured": true
   },
   {
@@ -55,7 +59,11 @@
     "volume": "",
     "number": "",
     "pages": "",
-    "tags": []
+    "tags": [
+      "Microbiome",
+      "HIV",
+      "Immunology"
+    ]
   },
   {
     "id": "Hejndorf_2026",
@@ -83,7 +91,10 @@
     "volume": "",
     "number": "",
     "pages": "",
-    "tags": []
+    "tags": [
+      "Microbiome",
+      "Immunology"
+    ]
   },
   {
     "id": "Tarres_Freixas_2026",
@@ -123,7 +134,9 @@
     "volume": "15",
     "number": "1",
     "pages": "2654273",
-    "tags": []
+    "tags": [
+      "Genomics"
+    ]
   },
   {
     "id": "Catala_Moll_2026",
@@ -154,7 +167,11 @@
     "volume": "17",
     "number": "1",
     "pages": "2022",
-    "tags": [],
+    "tags": [
+      "Microbiome",
+      "HIV",
+      "Immunology"
+    ],
     "featured": true,
     "correctionDoi": "10.1038/s41467-026-72458-w"
   },
@@ -174,7 +191,10 @@
     "volume": "",
     "number": "",
     "pages": "",
-    "tags": []
+    "tags": [
+      "Microbiome",
+      "Methods"
+    ]
   },
   {
     "id": "Carrillo_Serradell_2025",
@@ -199,7 +219,10 @@
     "volume": "192",
     "number": "",
     "pages": "101–114",
-    "tags": []
+    "tags": [
+      "Microbiome",
+      "Methods"
+    ]
   },
   {
     "id": "Munoz_Lopez_2025",
@@ -232,7 +255,9 @@
     "volume": "17",
     "number": "6",
     "pages": "840",
-    "tags": []
+    "tags": [
+      "Genomics"
+    ]
   },
   {
     "id": "Catala_Moll_2025",
@@ -248,7 +273,11 @@
     "volume": "20",
     "number": "2",
     "pages": "159–164",
-    "tags": [],
+    "tags": [
+      "Microbiome",
+      "HIV",
+      "Immunology"
+    ],
     "featured": true
   },
   {
@@ -278,7 +307,10 @@
     "volume": "26",
     "number": "",
     "pages": "100570",
-    "tags": []
+    "tags": [
+      "Genomics",
+      "Methods"
+    ]
   },
   {
     "id": "Elizalde_Torrent_2023",
@@ -305,7 +337,11 @@
     "volume": "11",
     "number": "11",
     "pages": "1663",
-    "tags": []
+    "tags": [
+      "Microbiome",
+      "HIV",
+      "Immunology"
+    ]
   },
   {
     "id": "Oriol_Tordera_2022",
@@ -345,7 +381,11 @@
     "volume": "78",
     "number": "",
     "pages": "103956",
-    "tags": []
+    "tags": [
+      "HIV",
+      "Epigenetics",
+      "Immunology"
+    ]
   },
   {
     "id": "Borgognone_2022_Microbiome",
@@ -383,7 +423,11 @@
     "volume": "10",
     "number": "1",
     "pages": "59",
-    "tags": []
+    "tags": [
+      "Microbiome",
+      "HIV",
+      "Immunology"
+    ]
   },
   {
     "id": "Bordoy2022",
@@ -420,7 +464,10 @@
     "volume": "12",
     "number": "1",
     "pages": "21818",
-    "tags": []
+    "tags": [
+      "Genomics",
+      "Methods"
+    ]
   },
   {
     "id": "Blazquez_Bondia_2022",
@@ -444,7 +491,11 @@
     "volume": "13",
     "number": "",
     "pages": "1066036",
-    "tags": []
+    "tags": [
+      "Microbiome",
+      "HIV",
+      "Immunology"
+    ]
   },
   {
     "id": "Rodriguez_Ubreva_2022",
@@ -485,7 +536,10 @@
     "volume": "13",
     "number": "1",
     "pages": "1779",
-    "tags": [],
+    "tags": [
+      "Epigenetics",
+      "Immunology"
+    ],
     "featured": true
   },
   {
@@ -511,7 +565,11 @@
     "volume": "8",
     "number": "1",
     "pages": "104",
-    "tags": []
+    "tags": [
+      "Microbiome",
+      "HIV",
+      "Immunology"
+    ]
   },
   {
     "id": "Catala_Moll_2022",
@@ -536,7 +594,10 @@
     "volume": "38",
     "number": "3",
     "pages": "110244",
-    "tags": [],
+    "tags": [
+      "Epigenetics",
+      "Immunology"
+    ],
     "featured": true
   },
   {
@@ -576,7 +637,10 @@
     "volume": "49",
     "number": "9",
     "pages": "5057–5073",
-    "tags": [],
+    "tags": [
+      "Epigenetics",
+      "Immunology"
+    ],
     "featured": true
   },
   {
@@ -748,7 +812,10 @@
     "volume": "53",
     "number": "9",
     "pages": "1311–1321",
-    "tags": [],
+    "tags": [
+      "Epigenetics",
+      "Genomics"
+    ],
     "featured": true
   },
   {
@@ -895,7 +962,11 @@
     "volume": "73",
     "number": "6",
     "pages": "1073–1085",
-    "tags": [],
+    "tags": [
+      "Epigenetics",
+      "Genomics",
+      "Immunology"
+    ],
     "featured": true
   },
   {
@@ -928,7 +999,11 @@
     "volume": "11",
     "number": "1",
     "pages": "23292",
-    "tags": []
+    "tags": [
+      "Epigenetics",
+      "Genomics",
+      "Immunology"
+    ]
   },
   {
     "id": "Morante_Palacios_2021",
@@ -954,7 +1029,10 @@
     "volume": "12",
     "number": "",
     "pages": "734652",
-    "tags": []
+    "tags": [
+      "Epigenetics",
+      "Immunology"
+    ]
   },
   {
     "id": "Borgognone2021",
@@ -978,7 +1056,10 @@
     "volume": "13",
     "number": "21",
     "pages": "5421",
-    "tags": []
+    "tags": [
+      "Microbiome",
+      "Methods"
+    ]
   },
   {
     "id": "Garcia_Gomez_2021",
@@ -1011,7 +1092,9 @@
     "volume": "12",
     "number": "1",
     "pages": "421",
-    "tags": []
+    "tags": [
+      "Epigenetics"
+    ]
   },
   {
     "id": "Lorente_Sorolla_2019",
@@ -1041,7 +1124,10 @@
     "volume": "11",
     "number": "1",
     "pages": "66",
-    "tags": []
+    "tags": [
+      "Epigenetics",
+      "Immunology"
+    ]
   },
   {
     "id": "Rodriguez_Ubreva_2019",
@@ -1070,7 +1156,10 @@
     "volume": "78",
     "number": "11",
     "pages": "1505–1516",
-    "tags": []
+    "tags": [
+      "Epigenetics",
+      "Immunology"
+    ]
   },
   {
     "id": "Rodriguez_Cortez_2017",
@@ -1099,7 +1188,10 @@
     "volume": "7",
     "number": "1",
     "pages": "7594",
-    "tags": []
+    "tags": [
+      "Epigenetics",
+      "Immunology"
+    ]
   },
   {
     "id": "Rodriguez_Ubreva_2017",
@@ -1125,7 +1217,10 @@
     "volume": "21",
     "number": "1",
     "pages": "154–167",
-    "tags": [],
+    "tags": [
+      "Epigenetics",
+      "Immunology"
+    ],
     "featured": true
   },
   {
@@ -1150,6 +1245,9 @@
     "volume": "45",
     "number": "17",
     "pages": "10002–10017",
-    "tags": []
+    "tags": [
+      "Epigenetics",
+      "Immunology"
+    ]
   }
 ]

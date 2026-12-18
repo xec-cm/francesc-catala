@@ -6,10 +6,11 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.string(),
+    archiveDate: z.boolean().optional(),
     updated: z.string().optional(),
     excerpt: z.string(),
     image: z.string(),
-    tags: z.array(z.string()).optional(),
+    tags: z.array(z.string()).default([]),
     draft: z.boolean().optional().default(false),
   }),
 });
@@ -20,16 +21,9 @@ const meta = defineCollection({
     title: z.string(),
     slug: z.string().optional(),
     description: z.string(),
-    tagline: z.string().optional(),
     email: z.string().optional(),
     location: z.string().optional(),
     responseTime: z.string().optional(),
-    availabilityLabel: z.string().optional(),
-    availableText: z.string().optional(),
-    unavailableText: z.string().optional(),
-    workDays: z.array(z.number()).optional(),
-    workHoursStart: z.number().optional(),
-    workHoursEnd: z.number().optional(),
     timezone: z.string().optional(),
   }),
 });
@@ -49,7 +43,8 @@ const projects = defineCollection({
     github: z.string().optional(),
     demo: z.string().optional(),
     order: z.number(),
-    size: z.enum(['normal', 'wide', 'tall']).optional().default('normal'),
+    archived: z.boolean().default(false),
+    citation: z.string().optional(),
   }),
 });
 

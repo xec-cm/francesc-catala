@@ -1,314 +1,259 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import heroData from '../data/hero.json';
+import { getEntry } from 'astro:content';
+import { social } from '../data/hero.json';
+const {title,description} = (await getEntry('meta','about'))!.data;
+
+const journey = [
+  {year:'2015', title:'At the lab bench', image:'lab'},
+  {year:'2016', title:'Inside a B cell', image:'dna'},
+  {year:'2020', title:'From cells to communities', image:'microbes'},
+  {year:'Today', title:'Building tools together', image:'code'},
+];
 ---
+<Layout title={title} description={description}>
+  <article class="about">
+    <header class="opening">
+      <div class="shell welcome">
+        <img class="portrait" src="/images/about/notebook.webp"
+          srcset="/images/about/notebook-small.webp 480w, /images/about/notebook.webp 920w"
+          sizes="(max-width:740px) 234px, (max-width:1150px) 35vw, 390px"
+          width="920" height="690" fetchpriority="high"
+          alt="Francesc at his desk with a notebook, a laptop and a monstera" />
+        <div class="intro">
+          <h1>A little about <span>me<svg viewBox="0 0 110 17" fill="none" aria-hidden="true">
+            <path pathLength="1" d="M3 12Q38 2 106 5M18 15Q52 8 88 10" />
+          </svg></span></h1>
+          <p class="hand">Bioinformatician, scientist &amp; curious human</p>
+          <p>I’m Francesc Català-Moll. I live in Menorca and coordinate bioinformatics in the Microbial Genomics Group at IrsiCaixa.</p>
+          <p>I started out studying individual immune cells. Today I follow whole communities of gut microbes to understand why people with HIV recover differently when they start treatment.</p>
+          <a href="#journey">My journey <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </header>
 
-<Layout title="About - Francesc Català-Moll">
-  <article class="px-4 sm:px-6 lg:px-8">
-    <!-- Hero Section with Image -->
-    <section class="py-16 bg-gradient-to-br from-primary/5 to-white">
-      <div class="max-w-5xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <!-- Left: Text -->
-          <div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-slate-900 mb-6">
-              About Me
-            </h1>
-            <p class="text-xl text-slate-600 leading-relaxed mb-6">
-              Hi! I'm Francesc, a bioinformatics researcher passionate about unraveling the complexities of the microbiome and its role in human health.
-            </p>
-            <p class="text-lg text-slate-600 leading-relaxed">
-              I combine computational biology, data science, and statistical modeling to understand how microbial communities influence immune responses and disease progression.
-            </p>
-          </div>
-
-          <!-- Right: Profile Image Placeholder -->
-          <div class="flex justify-center lg:justify-end">
-            <div class="w-80 h-80 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 border-4 border-primary/30 flex items-center justify-center shadow-xl">
-              <svg class="w-32 h-32 text-primary/40" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-              </svg>
+    <section class="shell journey" id="journey" aria-labelledby="journey-title">
+      <h2 id="journey-title">My journey</h2>
+      <ol class="timeline">
+        {journey.map(({year, title:heading, image}, index)=>(
+          <li class="chapter">
+            <div class="stem" aria-hidden="true">
+              {index < journey.length-1 && <svg viewBox="0 0 32 200" preserveAspectRatio="none" fill="none">
+                <path class="guide" d="M16 0 C8 65 26 116 16 200" />
+                <path class="ink" d="M16 0 C8 65 26 116 16 200" pathLength="1" />
+              </svg>}
+              <span class="marker"></span>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Background & Journey -->
-    <section class="py-16 bg-white">
-      <div class="max-w-5xl mx-auto">
-        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-900 mb-8">
-          My Journey
-        </h2>
-
-        <div class="space-y-6 text-slate-600 leading-relaxed">
-          <p class="text-lg">
-            My fascination with biology and computation began during my undergraduate studies, where I discovered the power of data-driven approaches to answer fundamental questions about life. This led me to pursue specialized training in bioinformatics and computational genomics.
-          </p>
-
-          <p class="text-lg">
-            Over the past several years, I've focused on microbiome research—investigating how trillions of microorganisms living in and on our bodies influence health, disease, and therapeutic outcomes. My work bridges wet-lab biology and computational analysis, allowing me to design experiments, generate high-throughput sequencing data, and develop analytical pipelines to extract meaningful insights.
-          </p>
-
-          <p class="text-lg">
-            I'm particularly interested in the intersection of the microbiome with immunology and epigenetics, exploring how microbial communities shape immune cell behavior and gene regulation in health and disease contexts.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Research Interests -->
-    <section class="py-16 bg-primary/5">
-      <div class="max-w-5xl mx-auto">
-        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-900 mb-8">
-          Research Interests
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Card 1 -->
-          <div class="bg-white rounded-xl p-6 border-2 border-slate-200 hover:border-primary transition-colors duration-200">
-            <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-handwritten font-medium text-primary mb-2">
-                  Microbiome & Immunity
-                </h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  Exploring how microbial communities modulate immune responses, inflammation, and host defense mechanisms in various disease contexts.
-                </p>
-              </div>
+            <div class="drawing">
+              <img src={`/images/about/${image}.webp`} alt="" width="448" height="336" loading="lazy" />
             </div>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="bg-white rounded-xl p-6 border-2 border-slate-200 hover:border-primary transition-colors duration-200">
-            <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-handwritten font-medium text-primary mb-2">
-                  Data Analysis & Methods
-                </h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  Developing robust computational methods and statistical frameworks for analyzing high-dimensional microbiome and multi-omics datasets.
-                </p>
-              </div>
+            <div class="story">
+              <p class="year hand">{year}</p>
+              <h3>{heading}</h3>
+              {image==='lab' && <>
+                <p>In my final year of biotechnology at the Universitat de Girona, I started working as a lab technician at IDIBELL. I split my time between running experiments on immune cells and writing code to analyse the results.</p>
+              </>}
+              {image==='dna' && <>
+                <p>How does a B cell acquire its DNA methylation pattern? That question shaped my <a href="https://doi.org/10.1093/nar/gkab322">doctoral research</a> at IDIBELL and the Josep Carreras Leukaemia Research Institute.</p>
+                <p>I completed my master’s in Genetics and Genomics in 2016 and my PhD in Biomedicine in 2020, both at the Universitat de Barcelona.</p>
+              </>}
+              {image==='microbes' && <>
+                <p>I joined IrsiCaixa as a postdoctoral researcher. In the <a href="/publications/#Catala_Moll_2026">ADVANZ-4 trial</a>, I led the analysis of how the gut microbiome changed in 88 people starting HIV treatment.</p>
+                <p>As data steward for <a href="https://www.mistral-hiv.eu/researcher/francesc-catala-moll/">MISTRAL</a>, I worked with clinical and research teams to agree on what each measurement meant and how to share it.</p>
+              </>}
+              {image==='code' && <>
+                <p>What happens when two statistical methods disagree about the same microbe? That question led to <a href="/projects/#dar">dar</a>, an R package for comparing results side by side. I supervised the master’s thesis behind it and now co-supervise the PhD project that followed.</p>
+                <p>I also build <a href="/projects/">open-source tools</a> for DNA methylation and software testing.</p>
+                <details>
+                  <summary>Mentoring, teaching &amp; editorial work</summary>
+                  <p>I supervise a postdoctoral bioinformatician and have mentored undergraduate research on method selection. In 2026 I taught a session on the microbiome and HIV in the HIV/AIDS master’s programme at the Universitat de Barcelona.</p>
+                  <p>I serve on the <a href="https://www.nature.com/commsmed/editors">Infectious Diseases editorial board</a> of <em>Communications Medicine</em>.</p>
+                </details>
+              </>}
             </div>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="bg-white rounded-xl p-6 border-2 border-slate-200 hover:border-primary transition-colors duration-200">
-            <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-handwritten font-medium text-primary mb-2">
-                  Epigenetics & Gene Regulation
-                </h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  Investigating how environmental factors and microbial signals shape epigenetic landscapes and influence gene expression patterns.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="bg-white rounded-xl p-6 border-2 border-slate-200 hover:border-primary transition-colors duration-200">
-            <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-handwritten font-medium text-primary mb-2">
-                  Translational Research
-                </h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  Bridging basic research and clinical applications to develop microbiome-based biomarkers and therapeutic interventions.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+          </li>
+        ))}
+      </ol>
+      <div class="question">
+        <h3 class="hand">What’s next?</h3>
+        <p>When two people respond differently to the same treatment, how much of that difference can we explain by looking at their gut microbes?</p>
       </div>
     </section>
 
-    <!-- Skills & Expertise -->
-    <section class="py-16 bg-white">
-      <div class="max-w-5xl mx-auto">
-        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-900 mb-8">
-          Skills & Expertise
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <!-- Computational Skills -->
-          <div>
-            <h3 class="text-xl font-handwritten font-medium text-primary mb-4 flex items-center gap-2">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M9 3L5 6.99h3V14h2V6.99h3L9 3zm7 14.01V10h-2v7.01h-3L15 21l4-3.99h-3z"/>
-              </svg>
-              Computational
-            </h3>
-            <ul class="space-y-2 text-slate-600">
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>R & Bioconductor ecosystem</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>Python for data science</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>Statistical modeling & ML</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>High-performance computing</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>Pipeline development (Snakemake, Nextflow)</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Biological Skills -->
-          <div>
-            <h3 class="text-xl font-handwritten font-medium text-primary mb-4 flex items-center gap-2">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19.5 12c0-1.67-.67-3.17-1.76-4.24l-1.42 1.42C17.15 9.99 17.5 10.95 17.5 12s-.35 2.01-1.18 2.82l1.42 1.42C18.83 15.17 19.5 13.67 19.5 12zM15 12c0 .83-.33 1.58-.88 2.12l1.42 1.42C16.4 14.68 17 13.4 17 12s-.6-2.68-1.46-3.54l-1.42 1.42c.55.54.88 1.29.88 2.12zM12 1C9.34 1 7.09 2.79 6.35 5.27L3.61 4.42C2.68 4.14 1.76 4.79 1.5 5.73L1.03 7.67C.77 8.61 1.43 9.53 2.36 9.81l2.99.91C5.13 11.43 5 12.2 5 13v8c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-8c0-.8-.13-1.57-.35-2.28l2.99-.91c.93-.28 1.59-1.2 1.33-2.14l-.47-1.94c-.26-.94-1.18-1.59-2.11-1.31l-2.74.85C16.91 2.79 14.66 1 12 1zm0 2c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3z"/>
-              </svg>
-              Biological
-            </h3>
-            <ul class="space-y-2 text-slate-600">
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>16S rRNA & shotgun metagenomics</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>RNA-seq & transcriptomics</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>Epigenomics (ChIP-seq, ATAC-seq)</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>Multi-omics integration</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>Experimental design</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Other Skills -->
-          <div>
-            <h3 class="text-xl font-handwritten font-medium text-primary mb-4 flex items-center gap-2">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
-              </svg>
-              Communication
-            </h3>
-            <ul class="space-y-2 text-slate-600">
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>Scientific writing & publishing</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>Data visualization</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>Presentation & teaching</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>Collaborative research</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-1">•</span>
-                <span>Open science & reproducibility</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+    <footer class="shell closing">
+      <h2>Interested in working together?</h2>
+      <div class="actions">
+        <a class="btn" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
+        <a class="text-link" href={social.cv} download>Download CV (PDF) ↓</a>
       </div>
-    </section>
-
-    <!-- Beyond Research -->
-    <section class="py-16 bg-primary/5">
-      <div class="max-w-5xl mx-auto">
-        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-900 mb-8">
-          Beyond Research
-        </h2>
-
-        <div class="bg-white rounded-xl p-8 border-2 border-slate-200">
-          <p class="text-lg text-slate-600 leading-relaxed mb-6">
-            When I'm not analyzing sequencing data or writing code, you'll find me exploring new hiking trails, experimenting with sourdough fermentation (the best kind of microbiology outside the lab!), or diving into the latest science fiction novels.
-          </p>
-          <p class="text-lg text-slate-600 leading-relaxed mb-6">
-            I'm passionate about science communication and making complex biological concepts accessible to broader audiences. I believe that sharing our research journey—including the challenges and failures—is essential for inspiring the next generation of scientists.
-          </p>
-          <p class="text-lg text-slate-600 leading-relaxed">
-            I'm also committed to open science practices, reproducible research, and contributing to the scientific community through open-source software development and data sharing.
-          </p>
-        </div>
+      <div class="bios">
+        <details lang="ca">
+          <summary>Biografia breu en català</summary>
+          <p>Soc investigador postdoctoral en bioinformàtica al Grup de Genòmica Microbiana d’IrsiCaixa. Estudio com canvia la microbiota intestinal durant el tractament del VIH i quina relació té amb la recuperació immunitària. També desenvolupo paquets d’R per analitzar el microbioma i la metilació de l’ADN.</p>
+        </details>
+        <details lang="es">
+          <summary>Biografía breve en castellano</summary>
+          <p>Soy investigador posdoctoral en bioinformática en el Grupo de Genómica Microbiana de IrsiCaixa. Estudio cómo cambia la microbiota intestinal durante el tratamiento del VIH y qué relación tienen esos cambios con la recuperación inmunitaria. También desarrollo paquetes de R para analizar el microbioma y la metilación del ADN.</p>
+        </details>
       </div>
-    </section>
-
-    <!-- Call to Action -->
-    <section class="py-16 bg-white">
-      <div class="max-w-5xl mx-auto text-center">
-        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-900 mb-6">
-          Let's Connect
-        </h2>
-        <p class="text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
-          I'm always interested in collaborative opportunities, discussing research ideas, or chatting about bioinformatics and data science.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <a
-            href="/contact"
-            class="inline-flex items-center px-6 py-3 bg-primary hover:bg-primary-dark text-white font-medium rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg"
-          >
-            Get in touch
-            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </a>
-          <a
-            href={heroData.social.cv}
-            download
-            class="inline-flex items-center gap-2 px-6 py-3 bg-white border-2 border-primary text-primary hover:bg-primary hover:text-white font-medium rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            Download CV (PDF)
-          </a>
-          <a
-            href="/publications/"
-            class="inline-flex items-center px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-900 font-medium rounded-lg transition-colors duration-200"
-          >
-            View publications
-          </a>
-        </div>
-      </div>
-    </section>
+    </footer>
   </article>
 </Layout>
+
+<script>
+  const timeline = document.querySelector<HTMLOListElement>('.timeline')!;
+  const chapters = [...timeline.querySelectorAll<HTMLElement>('.chapter')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const stems = chapters.map(chapter=>chapter.querySelector<HTMLElement>('.stem')!);
+  const reveals = document.querySelectorAll('.chapter, .question');
+
+  // Trace only the part of the path the reader has reached.
+  let pending = false;
+  function paint() {
+    pending = false;
+    const cursor = window.innerHeight * .74;
+    const progress = stems.map(stem=>{
+      const {top,height} = stem.getBoundingClientRect();
+      return Math.min(1,Math.max(0,(cursor-top)/height));
+    });
+    stems.forEach((stem,i)=>{
+      stem.style.setProperty('--remaining',String(1-progress[i]));
+      stem.classList.toggle('reached',progress[i]>0);
+    });
+  }
+  function queuePaint() {
+    if (!pending && !reduced.matches) {
+      pending = true;
+      requestAnimationFrame(paint);
+    }
+  }
+  const resize = new ResizeObserver(queuePaint);
+  const enter = new IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in-view');
+      enter.unobserve(entry.target);
+    }
+  },{rootMargin:'0px 0px -5% 0px'});
+  function setup() {
+    if (reduced.matches) {
+      resize.disconnect();
+      enter.disconnect();
+      window.removeEventListener('scroll',queuePaint);
+      window.removeEventListener('resize',queuePaint);
+      return;
+    }
+    reveals.forEach(element=>enter.observe(element));
+    resize.observe(timeline);
+    window.addEventListener('scroll',queuePaint,{passive:true});
+    window.addEventListener('resize',queuePaint);
+    queuePaint();
+  }
+  setup();
+  reduced.addEventListener('change',setup);
+</script>
+
+<style>
+  .about {--ochre:#c78333;--deep:#4e6240}
+  .about p:not(.hand) {color:var(--muted);line-height:1.75;text-wrap:pretty}
+  .hand {font:600 2rem/1.16 var(--font-handwritten);color:var(--deep)}
+  .opening {background:radial-gradient(#61705612 .7px, transparent .9px) 0 0/16px 16px}
+  .welcome {max-width:1070px;display:grid;grid-template-columns:37% 1fr;gap:8.5%;align-items:center;padding:clamp(42px,4.7vw,72px) 0 clamp(28px,3vw,48px)}
+  .portrait {width:100%;height:auto}
+  h1 {font-size:clamp(2.7rem,4.35vw,3.8rem);line-height:1.17}
+  h1 span {position:relative}
+  h1 svg {position:absolute;width:112%;height:auto;left:-4%;bottom:-.08em;stroke:var(--ochre);stroke-linecap:round;stroke-width:3}
+  .intro .hand {font-size:clamp(1.6rem,2.4vw,2.04rem);margin:18px 0 23px}
+  .intro p:not(.hand) {font-size:clamp(1rem,1.26vw,1.09rem)}
+  .intro p+p:not(.hand) {margin-top:12px}
+  .intro a {display:inline-flex;margin-top:16px;align-items:center;gap:8px;min-height:44px;font-size:.95rem;font-weight:600;color:var(--deep)}
+  .intro a span {font-size:1.1rem;transition:transform .2s}
+  .intro a:hover span {transform:translateY(4px)}
+  .intro a:hover {text-decoration:underline}
+  h2 {text-align:center;font-size:clamp(2rem,3.1vw,2.68rem)}
+  .journey {max-width:1030px;padding-block:clamp(36px,3vw,48px) clamp(40px,4vw,60px)}
+  .journey h2 {display:flex;align-items:center;justify-content:center;gap:25px}
+  .journey h2::before,.journey h2::after {content:"";height:1px;width:clamp(32px,6.8vw,95px);background:#c9d1c1}
+  .timeline {margin-top:clamp(40px,3.8vw,56px)}
+  .chapter {display:grid;grid-template-columns:1fr 1fr;gap:12%;position:relative;padding-bottom:clamp(58px,5.1vw,76px);align-items:center}
+  .chapter:last-child {padding-bottom:40px}
+  .stem {position:absolute;top:21px;left:50%;width:32px;height:100%;transform:translateX(-50%);pointer-events:none}
+  .stem svg {width:100%;height:100%;position:absolute;top:0;left:0;stroke-width:2;stroke-linecap:round;overflow:visible}
+  .chapter:nth-child(even) .stem svg {transform:scaleX(-1)}
+  .guide {vector-effect:non-scaling-stroke;stroke:#d1d9c9;stroke-dasharray:3 7}
+  .ink {stroke:var(--olive);stroke-dasharray:1;stroke-dashoffset:var(--remaining,0)}
+  .marker {display:block;position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:19px;height:19px;border-radius:50%;border:2px solid var(--olive);background:white;box-shadow:0 0 0 5px white}
+  .marker::before {content:"";display:block;width:9px;height:9px;margin:3px;border-radius:50%;background:var(--ochre);transform:scale(0);transition:transform .35s cubic-bezier(.15,1.6,.6,1)}
+  .reached .marker::before {transform:scale(1)}
+  @media(scripting:none) {.marker::before {transform:none}}
+  .story {align-self:start}
+  .year {font-size:2.1rem}
+  h3:not(.hand) {font-size:clamp(1.51rem,2.05vw,1.86rem);margin:6px 0 14px}
+  .story p:not(.hand)+p {margin-top:10px}
+  .story a {color:var(--deep);font-weight:550;text-decoration:underline;text-decoration-color:#9cae92}
+  .story a:hover {text-decoration-color:currentColor}
+  .drawing {justify-self:center;width:clamp(196px,21vw,275px);--tilt:-6deg}
+  .drawing img {transition:transform .4s ease}
+  .chapter:nth-child(even) .drawing {grid-area:1/2;--tilt:6deg}
+  .chapter:nth-child(even) .story {grid-area:1/1}
+  .chapter:nth-child(2) .drawing {width:clamp(166px,17vw,224px)}
+  .chapter:first-child .drawing {width:clamp(182px,18vw,237px)}
+  .story details {margin-top:14px}
+  summary {color:var(--deep);font-weight:550;font-size:.94rem;padding:8px 0}
+  summary:hover {text-decoration:underline}
+  details p {font-size:.94rem;margin:5px 0 12px}
+  .question {max-width:630px;margin:14px auto 0;text-align:center}
+  .question h3 {font-size:2.3rem}
+  .question p:not(.hand) {font:600 clamp(1.25rem,2vw,1.55rem)/1.5 var(--serif);margin-top:12px;color:var(--ink);text-wrap:balance}
+  .closing {max-width:700px;border-top:1px solid var(--line);padding-block:clamp(40px,4vw,60px) clamp(54px,6vw,84px)}
+  .closing h2 {font-size:clamp(1.85rem,2.8vw,2.35rem)}
+  .closing .actions {justify-content:center;margin:26px 0 42px}
+  .closing details {border-top:1px solid var(--line);padding:6px 0}
+  .closing details:last-child {border-bottom:1px solid var(--line)}
+  @media(max-width:950px){
+    .welcome {gap:5%}
+    .chapter {gap:10%}
+    .story p:not(.hand),.intro a {font-size:.944rem}
+  }
+  @media(max-width:740px) {
+    .welcome {display:flex;flex-direction:column;gap:23px;max-width:540px;padding-block:30px 34px;text-align:center}
+    .portrait {width:min(66%,234px)}
+    h1 {font-size:clamp(2.1rem,9vw,2.65rem)}
+    .intro .hand {margin:14px 0 18px;font-size:1.58rem;text-wrap:balance}
+    .intro a {font-size:.88rem;gap:5px}
+    .journey {max-width:540px;padding:38px 0 52px}
+    .journey h2 {gap:12px;font-size:clamp(1.62rem,6.7vw,2rem)}
+    .timeline {margin-top:36px}
+    .chapter {display:block;padding:0 0 48px 36px}
+    .chapter:last-child {padding-bottom:22px}
+    .stem {left:9px;top:19px}
+    .drawing,.chapter:first-child .drawing,.chapter:nth-child(2) .drawing {width:clamp(86px,26vw,124px);float:right;margin:0 0 10px 12px}
+    .chapter::after {content:"";display:block;clear:both}
+    .year {font-size:1.88rem}
+    .story h3 {font-size:1.38rem;line-height:1.18}
+    .story p:not(.hand) {clear:both;font-size:1rem}
+    .question h3 {font-size:2rem}
+  }
+  @media(max-width:370px) {
+    .intro a {font-size:.82rem}
+    .chapter {padding-left:30px}
+    .story h3 {font-size:1.25rem}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    :global(html:has(.about)) {scroll-behavior:smooth}
+    .portrait {animation:rise .75s ease-out backwards}
+    .intro {animation:rise .68s .12s ease-out backwards}
+    h1 path {stroke-dasharray:1;animation:draw .75s .65s ease-out backwards}
+    .in-view .drawing {animation:sketch .72s cubic-bezier(.2,.8,.3,1.09) backwards}
+    .in-view .story,.question.in-view {animation:rise .62s ease-out backwards}
+    @media (hover:hover) {
+      .drawing:hover img {transform:translateY(-5px) rotate(-2deg) scale(1.035)}
+    }
+  }
+  @media(prefers-reduced-motion:reduce),print {
+    .ink {stroke-dashoffset:0}
+    .marker::before {transform:none}
+  }
+  @keyframes draw {from {stroke-dashoffset:1}}
+  @keyframes sketch {from {opacity:0;transform:translateY(16px) rotate(var(--tilt)) scale(.86)} to {opacity:1;transform:none}}
+</style>

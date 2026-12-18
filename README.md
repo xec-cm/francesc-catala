@@ -23,10 +23,18 @@ All commands are run from the root of the project, from a terminal:
 
 | Command           | Action                                      |
 | :---------------- | :------------------------------------------ |
-| `pnpm install`     | Installs dependencies                       |
+| `pnpm install --frozen-lockfile` | Installs the locked dependencies |
 | `pnpm run dev`     | Starts local dev server at `localhost:4321` |
 | `pnpm run build`   | Build your production site to `./dist/`     |
 | `pnpm run preview` | Preview your build locally                  |
+| `pnpm run verify` | Build and test the site locally with Playwright and axe |
+| `pnpm run share-card` | Recreate the 1200 × 630 social image from an existing build |
+
+Use the pnpm version in `package.json`. The browser scripts use Playwright Chromium or locally installed Chrome. If neither is installed, run `pnpm exec playwright install chromium` once.
+
+To check a change, run `pnpm run verify` and then `pnpm run preview --host 127.0.0.1 --port 4321`. Pick a free port if another preview is running. Astro preview serves the static build. Test the 301, 404 and 410 responses with Nginx using `nginx.conf`.
+
+After editing the hero, run `pnpm run build && pnpm run share-card && pnpm run verify` so the new image is included in `dist/`.
 
 If pnpm reports a TLS certificate error on macOS, run the command with `NODE_OPTIONS=--use-system-ca`.
 
@@ -49,48 +57,16 @@ The project includes a GitHub Action (`.github/workflows/docker-publish.yml`) th
 2.  **Containerize**: Builds a Docker image.
 3.  **Push**: Pushes the image to Docker Hub (`francesccatala/francesc-catala:latest`).
 
-**Required Secrets:**
-To enable the pipeline, add these secrets to your GitHub Repository:
--   `DOCKER_USERNAME`: Your Docker Hub username.
--   `DOCKER_PASSWORD`: Your Docker Hub access token or password.
+### Contact form
 
-### Production Setup (AWS/VPS)
+The existing workflow uses `DOCKER_USERNAME` and `DOCKER_PASSWORD` for Docker Hub. It forwards the optional `WEB3FORMS_ACCESS_KEY` to the Docker build. Astro embeds this form identifier in the static HTML, where it is visible to visitors. Use only a Web3Forms public access key. Changing it requires rebuilding the image.
 
-To deploy on a fresh server (e.g., AWS EC2, DigitalOcean Droplet):
+Local previews simulate validation without submitting messages. On the two production hostnames, JavaScript and a configured form key enable submission. Otherwise visitors can email directly. Review `src/pages/privacy.astro` and the recipient account before enabling delivery.
 
-1.  **Install Docker & Docker Compose**:
-    Ensure your server has Docker installed.
+### Production setup
 
-2.  **Configure Environment Variables**:
-    Create a `.env` file on your server with required variables:
+Copy `docker-compose.yml` and `.env.example` to the server. Create a private `.env` from the example. Set `ACME_EMAIL` for certificate notifications and optionally set `SITE_TAG` to an existing image tag. The default is `latest`. The Compose environment controls the proxy and image selection. Form configuration happens during the image build.
 
-    ```bash
-    # Copy the example file
-    cp .env.example .env
-    
-    # Edit with your actual values
-    nano .env
-    ```
+Run `docker compose config --quiet` to validate the file, then `docker compose up -d` to apply it when ready. Traefik listens on ports 80 and 443 with the dashboard disabled. Watchtower checks for image updates once a minute. Changes to Compose or Traefik settings must be applied on the server separately from publishing a new web image.
 
-    Required variables:
-    -   `WEB3FORMS_ACCESS_KEY`: Your Web3Forms API key for contact form functionality.
-
-3.  **Deploy**:
-    Copy the `docker-compose.yml` file to your server and run:
-
-    ```bash
-    docker-compose up -d
-    ```
-
-    This will start:
-    -   **Traefik**: Listening on ports 80 and 443.
-    -   **Web App**: Pulled from Docker Hub.
-    -   **Watchtower**: Monitoring for updates.
-
-4.  **Automatic Updates**:
-    Watchtower checks for new images every minute. When you push code to GitHub, the Action builds a new image, and Watchtower automatically pulls it and restarts the web container on your server.
-
-### Configuration
-
--   **Domain**: Configured in `docker-compose.yml` (Traefik labels) and `astro.config.mjs`.
--   **SSL**: Managed automatically by Traefik (Let's Encrypt). Ensure port 80 and 443 are open in your firewall.
+Keep the domain settings in `astro.config.mjs`, `docker-compose.yml`, `nginx.conf` and `src/pages/contact.astro` in sync.

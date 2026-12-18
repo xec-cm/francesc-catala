@@ -1,21 +1,5 @@
 ---
-title: "About"
+title: "About Francesc Català-Moll | Bioinformatics at IrsiCaixa"
 slug: "about"
-description: "About page metadata and content"
+description: "My path from B-cell epigenetics to microbiome research and open-source software at IrsiCaixa. My work with clinical teams, students and researchers."
 ---
-
-# About Francesc Català
-
-This is an example meta/page entry for the About page.
-
-Replace this content with information about yourself, your research interests, background, etc.
-
-## Research Interests
-
-- List your research areas
-- Academic interests
-- Current projects
-
-## Background
-
-Add your academic and professional background here.

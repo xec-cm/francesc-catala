@@ -1,6 +1,7 @@
 import records from './publications.json';
 
 const labels: Record<string, string> = {
+  article: 'Journal article',
   preprint: 'Preprint',
   commentary: 'News & Views',
   chapter: 'Book chapter',

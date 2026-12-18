@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { social } from '../data/hero.json';
+---
+<Layout title="Privacy | Francesc Català-Moll" description="How Francesc Català-Moll uses contact details, how the form is delivered and how to ask about your data.">
+  <article class="shell block-space prose" style="max-width:780px">
+    <h1>Privacy</h1>
+    <p>I’m Francesc Català-Moll. I run this personal research website and am responsible for the information you send through its contact form. You can reach me at <a href={social.email}>{social.email.slice(7)}</a>.</p>
+    <h2>Contacting me</h2>
+    <p>With your consent, I use your name, email, subject and message to respond to your enquiry and follow up on it. The form needs these details to send a message. You can also <a href={social.email}>email me directly</a> to bypass the form provider. Please leave out patient information, confidential datasets and credentials.</p>
+    <p>On the live site, Web3Forms processes form submissions and forwards them to my institutional email account. Its hosting, delivery and anti-spam providers may process information such as your email and IP address outside the European Economic Area. Its <a href="https://web3forms.com/privacy">privacy policy</a> explains the providers, safeguards and retention periods, including a maximum of three years for form submissions. Local preview mode does not send form data.</p>
+    <p>I keep correspondence while I need it to handle your enquiry and any related follow-up, subject to applicable retention requirements.</p>
+    <h2>Browsing</h2>
+    <p>The website serves its fonts and images locally. The hosting infrastructure receives technical information such as your IP address and the requested URL. Links to journals, social networks and software repositories take you to sites with their own privacy policies.</p>
+    <h2>Your choices</h2>
+    <p>To withdraw consent or ask about access, correction, erasure, restriction, portability or objection, please <a href={social.email}>contact me</a>. You can also raise a concern with your local data protection authority or the <a href="https://www.aepd.es/">Spanish Data Protection Agency</a>.</p>
+  </article>
+</Layout>
