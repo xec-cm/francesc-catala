@@ -1,6 +1,5 @@
 ---
 import heroData from "../data/hero.json";
-import pkg from "../../package.json";
 
 const currentYear = new Date().getFullYear();
 const location = "Menorca, Spain";
@@ -135,13 +134,25 @@ const navLinks = [
     </div>
 
     <div
-      class="mt-10 flex flex-col gap-2 border-t border-slate-200 pt-6 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between"
+      class="mt-10 flex flex-col gap-2 border-t border-slate-200 pt-6 text-xs text-slate-600 md:flex-row md:items-center md:justify-between"
     >
       <p>
         &copy; {currentYear} Francesc Català-Moll. All rights reserved.
       </p>
-      <p>
-        v{pkg.version}
+      <p class="flex flex-wrap items-center gap-x-1.5">
+        Designed &amp; developed by
+        <a
+          href="https://farlumdata.com/en/"
+          class="inline-flex min-h-8 items-center gap-0.5 text-[#103e39] font-semibold uppercase tracking-widest hover:underline"
+          aria-label="Farlum Data"
+        >
+          Farlum
+          <svg width="20" height="24" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true">
+            <path d="M12 5 24 1v9L12 7Z" opacity=".25"/>
+            <path d="M7.6 1h.8v2h-.8zM5.8 5c0-3 4.4-3 4.4 0ZM6.5 5h3v3h-3zM4.8 7h6.4v1H4.8zM6.3 8h3.4l.2 2-3.8-1.4ZM5.9 10l4.2 1.4.5 3.8-5.2-1.8ZM5.2 14.5l5.6 2 .5 3.8-6.6-2.3ZM4.5 19.1l7 2.4.6 3.8-8.2-2.8Z"/>
+          </svg>
+          Data
+        </a>
       </p>
     </div>
   </div>
